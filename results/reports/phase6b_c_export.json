@@ -1,0 +1,60 @@
+{
+  "stress_compact_loso": {
+    "accuracy": 0.7398305084745763,
+    "f1_macro": 0.5159499929014639,
+    "balanced_accuracy": 0.5462032085561497,
+    "confusion_matrix": [
+      [
+        141,
+        1179
+      ],
+      [
+        49,
+        3351
+      ]
+    ],
+    "class_recalls": {
+      "Relaxed": 0.10681818181818181,
+      "Stressed": 0.9855882352941177
+    },
+    "per_subject_mean": 0.7398305084745762,
+    "per_subject_std": 0.04267687563394636
+  },
+  "fatigue_loso": {
+    "accuracy": 0.8140190207819655,
+    "f1_macro": 0.7935636944862253,
+    "balanced_accuracy": 0.7888694301954537,
+    "confusion_matrix": [
+      [
+        19228,
+        2721
+      ],
+      [
+        3615,
+        8504
+      ]
+    ],
+    "class_recalls": {
+      "Alert": 0.8760307986696433,
+      "Fatigued": 0.7017080617212641
+    },
+    "per_subject_mean": 0.8026190745602487,
+    "per_subject_std": 0.17852856909143996
+  },
+  "stress_export": {
+    "c_source_bytes": 123602,
+    "c_source_kb": 120.71,
+    "tree_nodes": 2188,
+    "estimated_binary_kb": 21.37,
+    "n_trees": 150,
+    "max_depth": 3
+  },
+  "fatigue_export": {
+    "c_source_bytes": 175420,
+    "c_source_kb": 171.31,
+    "tree_nodes": 3098,
+    "estimated_binary_kb": 30.25,
+    "n_trees": 222,
+    "max_depth": 3
+  }
+}

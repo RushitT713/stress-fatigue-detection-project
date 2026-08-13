@@ -1,0 +1,190 @@
+2026-08-02 17:07:54,355 - INFO - ======================================================================
+2026-08-02 17:07:54,356 - INFO - EXPERIMENT I-STRESS: COMPREHENSIVE STRESS MODEL EVALUATION
+2026-08-02 17:07:54,356 - INFO - 2 Algorithms x 3 CV x 2 Calibration x 3 Sampling = 36 configs
+2026-08-02 17:07:54,356 - INFO - ======================================================================
+2026-08-02 17:07:54,434 - INFO - 
+  Dataset: 5,280 samples, 40 subjects
+2026-08-02 17:07:54,434 - INFO -   Relaxed: 1,320 (25%), Stressed: 3,960 (75%)
+2026-08-02 17:07:54,435 - INFO - 
+
+============================================================
+2026-08-02 17:07:54,435 - INFO - PHASE 1: HYPERPARAMETER TUNING (GroupKFold objective)
+2026-08-02 17:07:54,435 - INFO - ============================================================
+2026-08-02 17:07:54,435 - INFO - 
+  Tuning XGBoost (none)...
+2026-08-02 17:18:32,463 - INFO -     Best GroupKFold acc: 0.7574 (638s)
+2026-08-02 17:18:32,464 - INFO - 
+  Tuning XGBoost (class_weight)...
+2026-08-02 17:27:17,495 - INFO -     Best GroupKFold acc: 0.7581 (525s)
+2026-08-02 17:27:17,495 - INFO - 
+  Tuning XGBoost (undersample)...
+2026-08-02 17:32:58,365 - INFO -     Best GroupKFold acc: 0.6551 (341s)
+2026-08-02 17:32:58,366 - INFO - 
+  Tuning LightGBM (none)...
+2026-08-02 17:53:35,001 - INFO -     Best GroupKFold acc: 0.7578 (1237s)
+2026-08-02 17:53:35,002 - INFO - 
+  Tuning LightGBM (class_weight)...
+2026-08-02 18:34:10,712 - INFO -     Best GroupKFold acc: 0.7369 (2436s)
+2026-08-02 18:34:10,712 - INFO - 
+  Tuning LightGBM (undersample)...
+2026-08-02 18:50:45,040 - INFO -     Best GroupKFold acc: 0.6443 (994s)
+2026-08-02 18:50:45,040 - INFO - 
+
+============================================================
+2026-08-02 18:50:45,040 - INFO - PHASE 2: COMPREHENSIVE EVALUATION
+2026-08-02 18:50:45,040 - INFO - ============================================================
+2026-08-02 18:50:45,045 - INFO - 
+  [1/36] XGBoost|none|10fold|no_cal...
+2026-08-02 18:50:50,791 - INFO -     Acc=0.7763, F1=0.5826, BalAcc=0.5809, RelRec=0.190, StrRec=0.972 (6s)
+2026-08-02 18:50:50,791 - INFO - 
+  [2/36] XGBoost|none|10fold|30s_cal...
+2026-08-02 18:50:56,356 - INFO -     Acc=0.7059, F1=0.6230, BalAcc=0.6226, RelRec=0.333, StrRec=0.913 (6s)
+2026-08-02 18:50:56,356 - INFO - 
+  [3/36] XGBoost|none|groupkfold|no_cal...
+2026-08-02 18:51:02,331 - INFO -     Acc=0.7574, F1=0.5611, BalAcc=0.5640, RelRec=0.177, StrRec=0.951 (6s)
+2026-08-02 18:51:02,331 - INFO - 
+  [4/36] XGBoost|none|groupkfold|30s_cal...
+2026-08-02 18:51:07,903 - INFO -     Acc=0.7570, F1=0.6249, BalAcc=0.6149, RelRec=0.292, StrRec=0.937 (6s)
+2026-08-02 18:51:07,903 - INFO - 
+  [5/36] XGBoost|none|loso|no_cal...
+2026-08-02 18:51:31,343 - INFO -     Acc=0.7475, F1=0.5490, BalAcc=0.5544, RelRec=0.168, StrRec=0.941 (23s)
+2026-08-02 18:51:31,344 - INFO - 
+  [6/36] XGBoost|none|loso|30s_cal...
+2026-08-02 18:51:54,176 - INFO -     Acc=0.7479, F1=0.6070, BalAcc=0.6007, RelRec=0.267, StrRec=0.935 (23s)
+2026-08-02 18:51:54,177 - INFO - 
+  [7/36] LightGBM|none|10fold|no_cal...
+2026-08-02 18:51:58,800 - INFO -     Acc=0.7729, F1=0.5640, BalAcc=0.5691, RelRec=0.161, StrRec=0.977 (5s)
+2026-08-02 18:51:58,800 - INFO - 
+  [8/36] LightGBM|none|10fold|30s_cal...
+2026-08-02 18:52:03,429 - INFO -     Acc=0.7105, F1=0.6264, BalAcc=0.6258, RelRec=0.331, StrRec=0.921 (5s)
+2026-08-02 18:52:03,430 - INFO - 
+  [9/36] LightGBM|none|groupkfold|no_cal...
+2026-08-02 18:52:08,067 - INFO -     Acc=0.7578, F1=0.5540, BalAcc=0.5597, RelRec=0.164, StrRec=0.956 (5s)
+2026-08-02 18:52:08,067 - INFO - 
+  [10/36] LightGBM|none|groupkfold|30s_cal...
+2026-08-02 18:52:12,759 - INFO -     Acc=0.7534, F1=0.6100, BalAcc=0.6034, RelRec=0.263, StrRec=0.944 (5s)
+2026-08-02 18:52:12,760 - INFO - 
+  [11/36] LightGBM|none|loso|no_cal...
+2026-08-02 18:52:31,051 - INFO -     Acc=0.7508, F1=0.5460, BalAcc=0.5533, RelRec=0.158, StrRec=0.948 (18s)
+2026-08-02 18:52:31,052 - INFO - 
+  [12/36] LightGBM|none|loso|30s_cal...
+2026-08-02 18:52:49,159 - INFO -     Acc=0.7485, F1=0.6018, BalAcc=0.5970, RelRec=0.253, StrRec=0.941 (18s)
+2026-08-02 18:52:49,159 - INFO - 
+  [13/36] XGBoost|class_weight|10fold|no_cal...
+2026-08-02 18:52:55,143 - INFO -     Acc=0.7631, F1=0.4914, BalAcc=0.5302, RelRec=0.064, StrRec=0.996 (6s)
+2026-08-02 18:52:55,144 - INFO - 
+  [14/36] XGBoost|class_weight|10fold|30s_cal...
+2026-08-02 18:53:00,974 - INFO -     Acc=0.6939, F1=0.5563, BalAcc=0.5820, RelRec=0.192, StrRec=0.972 (6s)
+2026-08-02 18:53:00,974 - INFO - 
+  [15/36] XGBoost|class_weight|groupkfold|no_cal...
+2026-08-02 18:53:07,036 - INFO -     Acc=0.7581, F1=0.4857, BalAcc=0.5256, RelRec=0.061, StrRec=0.991 (6s)
+2026-08-02 18:53:07,037 - INFO - 
+  [16/36] XGBoost|class_weight|groupkfold|30s_cal...
+2026-08-02 18:53:12,865 - INFO -     Acc=0.7443, F1=0.5410, BalAcc=0.5597, RelRec=0.141, StrRec=0.979 (6s)
+2026-08-02 18:53:12,866 - INFO - 
+  [17/36] XGBoost|class_weight|loso|no_cal...
+2026-08-02 18:53:37,450 - INFO -     Acc=0.7515, F1=0.4731, BalAcc=0.5174, RelRec=0.049, StrRec=0.986 (25s)
+2026-08-02 18:53:37,451 - INFO - 
+  [18/36] XGBoost|class_weight|loso|30s_cal...
+2026-08-02 18:54:00,803 - INFO -     Acc=0.7436, F1=0.5401, BalAcc=0.5590, RelRec=0.140, StrRec=0.978 (23s)
+2026-08-02 18:54:00,804 - INFO - 
+  [19/36] LightGBM|class_weight|10fold|no_cal...
+2026-08-02 18:56:03,100 - INFO -     Acc=0.8172, F1=0.7139, BalAcc=0.6890, RelRec=0.433, StrRec=0.945 (122s)
+2026-08-02 18:56:03,100 - INFO - 
+  [20/36] LightGBM|class_weight|10fold|30s_cal...
+2026-08-02 18:57:59,523 - INFO -     Acc=0.7245, F1=0.6701, BalAcc=0.6625, RelRec=0.447, StrRec=0.878 (116s)
+2026-08-02 18:57:59,523 - INFO - 
+  [21/36] LightGBM|class_weight|groupkfold|no_cal...
+2026-08-02 18:59:24,666 - INFO -     Acc=0.7369, F1=0.5873, BalAcc=0.5812, RelRec=0.270, StrRec=0.893 (85s)
+2026-08-02 18:59:24,666 - INFO - 
+  [22/36] LightGBM|class_weight|groupkfold|30s_cal...
+2026-08-02 19:01:20,125 - INFO -     Acc=0.7426, F1=0.6232, BalAcc=0.6137, RelRec=0.321, StrRec=0.906 (115s)
+2026-08-02 19:01:20,126 - INFO - 
+  [23/36] LightGBM|class_weight|loso|no_cal...
+2026-08-02 19:09:46,298 - INFO -     Acc=0.7311, F1=0.5768, BalAcc=0.5722, RelRec=0.255, StrRec=0.890 (506s)
+2026-08-02 19:09:46,299 - INFO - 
+  [24/36] LightGBM|class_weight|loso|30s_cal...
+2026-08-02 19:17:35,277 - INFO -     Acc=0.7400, F1=0.6226, BalAcc=0.6133, RelRec=0.326, StrRec=0.901 (469s)
+2026-08-02 19:17:35,278 - INFO - 
+  [25/36] XGBoost|undersample|10fold|no_cal...
+2026-08-02 19:17:38,540 - INFO -     Acc=0.6769, F1=0.6325, BalAcc=0.6707, RelRec=0.658, StrRec=0.683 (3s)
+2026-08-02 19:17:38,540 - INFO - 
+  [26/36] XGBoost|undersample|10fold|30s_cal...
+2026-08-02 19:17:41,725 - INFO -     Acc=0.6742, F1=0.6629, BalAcc=0.6775, RelRec=0.689, StrRec=0.666 (3s)
+2026-08-02 19:17:41,726 - INFO - 
+  [27/36] XGBoost|undersample|groupkfold|no_cal...
+2026-08-02 19:17:44,872 - INFO -     Acc=0.6551, F1=0.6058, BalAcc=0.6378, RelRec=0.603, StrRec=0.672 (3s)
+2026-08-02 19:17:44,873 - INFO - 
+  [28/36] XGBoost|undersample|groupkfold|30s_cal...
+2026-08-02 19:17:48,066 - INFO -     Acc=0.6837, F1=0.6458, BalAcc=0.6697, RelRec=0.638, StrRec=0.701 (3s)
+2026-08-02 19:17:48,066 - INFO - 
+  [29/36] XGBoost|undersample|loso|no_cal...
+2026-08-02 19:18:00,809 - INFO -     Acc=0.6352, F1=0.5921, BalAcc=0.6303, RelRec=0.620, StrRec=0.640 (13s)
+2026-08-02 19:18:00,809 - INFO - 
+  [30/36] XGBoost|undersample|loso|30s_cal...
+2026-08-02 19:18:13,676 - INFO -     Acc=0.6862, F1=0.6438, BalAcc=0.6629, RelRec=0.610, StrRec=0.716 (13s)
+2026-08-02 19:18:13,676 - INFO - 
+  [31/36] LightGBM|undersample|10fold|no_cal...
+2026-08-02 19:18:41,317 - INFO -     Acc=0.7134, F1=0.6723, BalAcc=0.7150, RelRec=0.718, StrRec=0.712 (28s)
+2026-08-02 19:18:41,317 - INFO - 
+  [32/36] LightGBM|undersample|10fold|30s_cal...
+2026-08-02 19:19:08,195 - INFO -     Acc=0.6876, F1=0.6769, BalAcc=0.6925, RelRec=0.710, StrRec=0.675 (27s)
+2026-08-02 19:19:08,196 - INFO - 
+  [33/36] LightGBM|undersample|groupkfold|no_cal...
+2026-08-02 19:19:35,439 - INFO -     Acc=0.6443, F1=0.5947, BalAcc=0.6258, RelRec=0.589, StrRec=0.663 (27s)
+2026-08-02 19:19:35,439 - INFO - 
+  [34/36] LightGBM|undersample|groupkfold|30s_cal...
+2026-08-02 19:20:02,459 - INFO -     Acc=0.6858, F1=0.6436, BalAcc=0.6628, RelRec=0.611, StrRec=0.715 (27s)
+2026-08-02 19:20:02,459 - INFO - 
+  [35/36] LightGBM|undersample|loso|no_cal...
+2026-08-02 19:21:59,321 - INFO -     Acc=0.6261, F1=0.5813, BalAcc=0.6167, RelRec=0.598, StrRec=0.636 (117s)
+2026-08-02 19:21:59,321 - INFO - 
+  [36/36] LightGBM|undersample|loso|30s_cal...
+2026-08-02 19:23:45,970 - INFO -     Acc=0.6972, F1=0.6524, BalAcc=0.6689, RelRec=0.605, StrRec=0.733 (107s)
+2026-08-02 19:23:45,971 - INFO - 
+
+======================================================================
+2026-08-02 19:23:45,971 - INFO - EXPERIMENT I-STRESS: GRAND SUMMARY
+2026-08-02 19:23:45,971 - INFO - ======================================================================
+2026-08-02 19:23:45,972 - INFO - 
+  Algorithm    Sampling       CV Method    Cal      Acc      F1       BalAcc   RelRec   StrRec  
+2026-08-02 19:23:45,972 - INFO -   --------------------------------------------------------------------------------------------
+2026-08-02 19:23:45,972 - INFO -   XGBoost      none           10fold       No       0.7763   0.5826   0.5809   0.190    0.972
+2026-08-02 19:23:45,972 - INFO -   XGBoost      none           10fold       Yes      0.7059   0.6230   0.6226   0.333    0.913
+2026-08-02 19:23:45,973 - INFO -   XGBoost      none           groupkfold   No       0.7574   0.5611   0.5640   0.177    0.951
+2026-08-02 19:23:45,973 - INFO -   XGBoost      none           groupkfold   Yes      0.7570   0.6249   0.6149   0.292    0.937
+2026-08-02 19:23:45,973 - INFO -   XGBoost      none           loso         No       0.7475   0.5490   0.5544   0.168    0.941
+2026-08-02 19:23:45,973 - INFO -   XGBoost      none           loso         Yes      0.7479   0.6070   0.6007   0.267    0.935
+2026-08-02 19:23:45,974 - INFO -   LightGBM     none           10fold       No       0.7729   0.5640   0.5691   0.161    0.977
+2026-08-02 19:23:45,974 - INFO -   LightGBM     none           10fold       Yes      0.7105   0.6264   0.6258   0.331    0.921
+2026-08-02 19:23:45,974 - INFO -   LightGBM     none           groupkfold   No       0.7578   0.5540   0.5597   0.164    0.956
+2026-08-02 19:23:45,974 - INFO -   LightGBM     none           groupkfold   Yes      0.7534   0.6100   0.6034   0.263    0.944
+2026-08-02 19:23:45,975 - INFO -   LightGBM     none           loso         No       0.7508   0.5460   0.5533   0.158    0.948
+2026-08-02 19:23:45,975 - INFO -   LightGBM     none           loso         Yes      0.7485   0.6018   0.5970   0.253    0.941
+2026-08-02 19:23:45,975 - INFO -   XGBoost      class_weight   10fold       No       0.7631   0.4914   0.5302   0.064    0.996
+2026-08-02 19:23:45,975 - INFO -   XGBoost      class_weight   10fold       Yes      0.6939   0.5563   0.5820   0.192    0.972
+2026-08-02 19:23:45,975 - INFO -   XGBoost      class_weight   groupkfold   No       0.7581   0.4857   0.5256   0.061    0.991
+2026-08-02 19:23:45,976 - INFO -   XGBoost      class_weight   groupkfold   Yes      0.7443   0.5410   0.5597   0.141    0.979
+2026-08-02 19:23:45,976 - INFO -   XGBoost      class_weight   loso         No       0.7515   0.4731   0.5174   0.049    0.986
+2026-08-02 19:23:45,976 - INFO -   XGBoost      class_weight   loso         Yes      0.7436   0.5401   0.5590   0.140    0.978
+2026-08-02 19:23:45,976 - INFO -   LightGBM     class_weight   10fold       No       0.8172   0.7139   0.6890   0.433    0.945
+2026-08-02 19:23:45,977 - INFO -   LightGBM     class_weight   10fold       Yes      0.7245   0.6701   0.6625   0.447    0.878
+2026-08-02 19:23:45,977 - INFO -   LightGBM     class_weight   groupkfold   No       0.7369   0.5873   0.5812   0.270    0.893
+2026-08-02 19:23:45,977 - INFO -   LightGBM     class_weight   groupkfold   Yes      0.7426   0.6232   0.6137   0.321    0.906
+2026-08-02 19:23:45,977 - INFO -   LightGBM     class_weight   loso         No       0.7311   0.5768   0.5722   0.255    0.890
+2026-08-02 19:23:45,977 - INFO -   LightGBM     class_weight   loso         Yes      0.7400   0.6226   0.6133   0.326    0.901
+2026-08-02 19:23:45,978 - INFO -   XGBoost      undersample    10fold       No       0.6769   0.6325   0.6707   0.658    0.683
+2026-08-02 19:23:45,978 - INFO -   XGBoost      undersample    10fold       Yes      0.6742   0.6629   0.6775   0.689    0.666
+2026-08-02 19:23:45,978 - INFO -   XGBoost      undersample    groupkfold   No       0.6551   0.6058   0.6378   0.603    0.672
+2026-08-02 19:23:45,978 - INFO -   XGBoost      undersample    groupkfold   Yes      0.6837   0.6458   0.6697   0.638    0.701
+2026-08-02 19:23:45,978 - INFO -   XGBoost      undersample    loso         No       0.6352   0.5921   0.6303   0.620    0.640
+2026-08-02 19:23:45,979 - INFO -   XGBoost      undersample    loso         Yes      0.6862   0.6438   0.6629   0.610    0.716
+2026-08-02 19:23:45,979 - INFO -   LightGBM     undersample    10fold       No       0.7134   0.6723   0.7150   0.718    0.712
+2026-08-02 19:23:45,979 - INFO -   LightGBM     undersample    10fold       Yes      0.6876   0.6769   0.6925   0.710    0.675
+2026-08-02 19:23:45,979 - INFO -   LightGBM     undersample    groupkfold   No       0.6443   0.5947   0.6258   0.589    0.663
+2026-08-02 19:23:45,979 - INFO -   LightGBM     undersample    groupkfold   Yes      0.6858   0.6436   0.6628   0.611    0.715
+2026-08-02 19:23:45,980 - INFO -   LightGBM     undersample    loso         No       0.6261   0.5813   0.6167   0.598    0.636
+2026-08-02 19:23:45,980 - INFO -   LightGBM     undersample    loso         Yes      0.6972   0.6524   0.6689   0.605    0.733
+2026-08-02 19:23:45,980 - INFO - 
+  Total time: 8152s (135.9 min)
+2026-08-02 19:23:45,985 - INFO -   Results saved to results/reports/exp_i_stress.json

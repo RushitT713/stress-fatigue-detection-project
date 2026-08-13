@@ -1,0 +1,271 @@
+2026-08-05 18:04:57,640 - INFO - ======================================================================
+2026-08-05 18:04:57,640 - INFO - PHASE 6: EDGE DEPLOYMENT PROFILING & QUANTIZATION ANALYSIS
+2026-08-05 18:04:57,640 - INFO - ======================================================================
+2026-08-05 18:04:57,675 - INFO - 
+SAM40:    5,280 samples, 40 subjects
+2026-08-05 18:04:57,676 - INFO - SEED-VIG: 34,362 samples, 21 subjects
+2026-08-05 18:04:57,700 - INFO - 
+
+======================================================================
+2026-08-05 18:04:57,701 - INFO - M1: Stress LGBM+CW (10CV: 81.72%)
+2026-08-05 18:04:57,701 - INFO - ======================================================================
+2026-08-05 18:04:57,701 - INFO - 
+  [float32] Evaluating baseline...
+2026-08-05 18:06:53,728 - INFO -     Accuracy:  0.8172
+2026-08-05 18:06:53,729 - INFO -     F1 Macro:  0.7139
+2026-08-05 18:06:53,729 - INFO -     Bal. Acc:  0.6890
+2026-08-05 18:06:53,729 - INFO -     CM: [[571, 749], [216, 3744]]
+2026-08-05 18:06:53,729 - INFO -     Relaxed Recall: 0.4326
+2026-08-05 18:06:53,730 - INFO -     Stressed Recall: 0.9455
+2026-08-05 18:06:53,730 - INFO -     Time: 116.0s
+2026-08-05 18:06:53,730 - INFO - 
+  [int16] Evaluating quantized features...
+2026-08-05 18:08:49,976 - INFO -     Accuracy:  0.8163 (-0.0009)
+2026-08-05 18:08:49,976 - INFO -     F1 Macro:  0.7127
+2026-08-05 18:08:49,976 - INFO -     Bal. Acc:  0.6881
+2026-08-05 18:08:49,977 - INFO -     CM: [[570, 750], [220, 3740]]
+2026-08-05 18:08:49,977 - INFO -     Time: 116.2s
+2026-08-05 18:08:49,977 - INFO - 
+  [int8] Evaluating quantized features...
+2026-08-05 18:10:23,104 - INFO -     Accuracy:  0.8178 (+0.0006)
+2026-08-05 18:10:23,105 - INFO -     F1 Macro:  0.7171
+2026-08-05 18:10:23,105 - INFO -     Bal. Acc:  0.6927
+2026-08-05 18:10:23,105 - INFO -     CM: [[584, 736], [226, 3734]]
+2026-08-05 18:10:23,105 - INFO -     Time: 93.1s
+2026-08-05 18:10:23,106 - INFO - 
+  [Profile] Training on full data for size/latency...
+2026-08-05 18:10:40,437 - INFO -     Trees: 451
+2026-08-05 18:10:40,437 - INFO -     Total nodes: 165629
+2026-08-05 18:10:40,438 - INFO -     Total leaves: 83040
+2026-08-05 18:10:40,438 - INFO -     Estimated C size: 1617.5 KB
+2026-08-05 18:10:40,438 - INFO -     Fits ESP32 (<=200KB): NO
+2026-08-05 18:10:40,438 - INFO - 
+  [Latency] Benchmarking inference (1000 iterations)...
+2026-08-05 18:10:42,226 - INFO -     Mean:   1.760 ms
+2026-08-05 18:10:42,226 - INFO -     Median: 1.651 ms
+2026-08-05 18:10:42,226 - INFO -     P99:    3.219 ms
+2026-08-05 18:10:42,227 - INFO -     Est. ESP32-S3: 17.6 ms
+2026-08-05 18:10:42,227 - INFO -     Real-time feasible (<4s): YES
+2026-08-05 18:10:42,227 - INFO - 
+  [Scaler] StandardScaler: 84 features
+2026-08-05 18:10:42,227 - INFO -     Size: 672 bytes (0.7 KB)
+2026-08-05 18:10:42,228 - INFO - 
+  [TOTAL] Deployment size: 1618.1 KB
+2026-08-05 18:10:42,356 - INFO -   Saved: results/edge_deployment/stress_lgbm_cw_nocal_final.joblib
+2026-08-05 18:10:42,356 - INFO - 
+
+======================================================================
+2026-08-05 18:10:42,356 - INFO - M2: Stress LGBM+CW+30sCal (LOSO: 74.00%)
+2026-08-05 18:10:42,356 - INFO - ======================================================================
+2026-08-05 18:10:42,357 - INFO - 
+  [float32] Evaluating baseline...
+2026-08-05 18:17:13,805 - INFO -     Accuracy:  0.7400
+2026-08-05 18:17:13,806 - INFO -     F1 Macro:  0.6226
+2026-08-05 18:17:13,806 - INFO -     Bal. Acc:  0.6133
+2026-08-05 18:17:13,806 - INFO -     CM: [[430, 890], [337, 3063]]
+2026-08-05 18:17:13,806 - INFO -     Relaxed Recall: 0.3258
+2026-08-05 18:17:13,806 - INFO -     Stressed Recall: 0.9009
+2026-08-05 18:17:13,806 - INFO -     Time: 391.4s
+2026-08-05 18:17:13,807 - INFO - 
+  [int16] Evaluating quantized features...
+2026-08-05 18:23:53,726 - INFO -     Accuracy:  0.7403 (+0.0002)
+2026-08-05 18:23:53,726 - INFO -     F1 Macro:  0.6186
+2026-08-05 18:23:53,726 - INFO -     Bal. Acc:  0.6098
+2026-08-05 18:23:53,726 - INFO -     CM: [[414, 906], [320, 3080]]
+2026-08-05 18:23:53,727 - INFO -     Time: 399.9s
+2026-08-05 18:23:53,727 - INFO - 
+  [int8] Evaluating quantized features...
+2026-08-05 18:25:17,255 - INFO -     Accuracy:  0.7394 (-0.0006)
+2026-08-05 18:25:17,255 - INFO -     F1 Macro:  0.6239
+2026-08-05 18:25:17,255 - INFO -     Bal. Acc:  0.6145
+2026-08-05 18:25:17,256 - INFO -     CM: [[437, 883], [347, 3053]]
+2026-08-05 18:25:17,256 - INFO -     Time: 83.5s
+2026-08-05 18:25:17,256 - INFO - 
+  [Profile] Training on full data for size/latency...
+2026-08-05 18:25:22,914 - INFO -     Trees: 451
+2026-08-05 18:25:22,915 - INFO -     Total nodes: 157041
+2026-08-05 18:25:22,915 - INFO -     Total leaves: 78746
+2026-08-05 18:25:22,915 - INFO -     Estimated C size: 1533.6 KB
+2026-08-05 18:25:22,915 - INFO -     Fits ESP32 (<=200KB): NO
+2026-08-05 18:25:22,915 - INFO - 
+  [Latency] Benchmarking inference (1000 iterations)...
+2026-08-05 18:25:24,337 - INFO -     Mean:   1.408 ms
+2026-08-05 18:25:24,337 - INFO -     Median: 1.395 ms
+2026-08-05 18:25:24,337 - INFO -     P99:    1.729 ms
+2026-08-05 18:25:24,337 - INFO -     Est. ESP32-S3: 14.1 ms
+2026-08-05 18:25:24,337 - INFO -     Real-time feasible (<4s): YES
+2026-08-05 18:25:24,338 - INFO - 
+  [Scaler] StandardScaler: 84 features
+2026-08-05 18:25:24,338 - INFO -     Size: 672 bytes (0.7 KB)
+2026-08-05 18:25:24,338 - INFO - 
+  [TOTAL] Deployment size: 1534.3 KB
+2026-08-05 18:25:24,428 - INFO -   Saved: results/edge_deployment/stress_lgbm_cw_30scal_final.joblib
+2026-08-05 18:25:24,429 - INFO - 
+
+======================================================================
+2026-08-05 18:25:24,429 - INFO - M3: Stress LGBM+US+30sCal (LOSO: 69.72%)
+2026-08-05 18:25:24,429 - INFO - ======================================================================
+2026-08-05 18:25:24,429 - INFO - 
+  [float32] Evaluating baseline...
+2026-08-05 18:26:42,194 - INFO -     Accuracy:  0.6972
+2026-08-05 18:26:42,194 - INFO -     F1 Macro:  0.6524
+2026-08-05 18:26:42,194 - INFO -     Bal. Acc:  0.6689
+2026-08-05 18:26:42,194 - INFO -     CM: [[798, 522], [907, 2493]]
+2026-08-05 18:26:42,195 - INFO -     Relaxed Recall: 0.6045
+2026-08-05 18:26:42,195 - INFO -     Stressed Recall: 0.7332
+2026-08-05 18:26:42,195 - INFO -     Time: 77.8s
+2026-08-05 18:26:42,195 - INFO - 
+  [int16] Evaluating quantized features...
+2026-08-05 18:27:55,179 - INFO -     Accuracy:  0.6926 (-0.0047)
+2026-08-05 18:27:55,180 - INFO -     F1 Macro:  0.6471
+2026-08-05 18:27:55,180 - INFO -     Bal. Acc:  0.6631
+2026-08-05 18:27:55,180 - INFO -     CM: [[787, 533], [918, 2482]]
+2026-08-05 18:27:55,180 - INFO -     Time: 73.0s
+2026-08-05 18:27:55,180 - INFO - 
+  [int8] Evaluating quantized features...
+2026-08-05 18:28:16,358 - INFO -     Accuracy:  0.6928 (-0.0044)
+2026-08-05 18:28:16,358 - INFO -     F1 Macro:  0.6471
+2026-08-05 18:28:16,359 - INFO -     Bal. Acc:  0.6630
+2026-08-05 18:28:16,359 - INFO -     CM: [[786, 534], [916, 2484]]
+2026-08-05 18:28:16,359 - INFO -     Time: 21.2s
+2026-08-05 18:28:16,359 - INFO - 
+  [Profile] Training on full data for size/latency...
+2026-08-05 18:28:17,684 - INFO -     Trees: 331
+2026-08-05 18:28:17,684 - INFO -     Total nodes: 44939
+2026-08-05 18:28:17,684 - INFO -     Total leaves: 22635
+2026-08-05 18:28:17,684 - INFO -     Estimated C size: 438.9 KB
+2026-08-05 18:28:17,684 - INFO -     Fits ESP32 (<=200KB): NO
+2026-08-05 18:28:17,685 - INFO - 
+  [Latency] Benchmarking inference (1000 iterations)...
+2026-08-05 18:28:19,137 - INFO -     Mean:   1.436 ms
+2026-08-05 18:28:19,137 - INFO -     Median: 1.413 ms
+2026-08-05 18:28:19,137 - INFO -     P99:    1.895 ms
+2026-08-05 18:28:19,138 - INFO -     Est. ESP32-S3: 14.4 ms
+2026-08-05 18:28:19,138 - INFO -     Real-time feasible (<4s): YES
+2026-08-05 18:28:19,138 - INFO - 
+  [Scaler] StandardScaler: 84 features
+2026-08-05 18:28:19,138 - INFO -     Size: 672 bytes (0.7 KB)
+2026-08-05 18:28:19,138 - INFO - 
+  [TOTAL] Deployment size: 439.5 KB
+2026-08-05 18:28:19,168 - INFO -   Saved: results/edge_deployment/stress_lgbm_us_30scal_final.joblib
+2026-08-05 18:28:19,168 - INFO - 
+
+======================================================================
+2026-08-05 18:28:19,168 - INFO - M4: Fatigue LGBM Phase4 (10CV: 90.71%)
+2026-08-05 18:28:19,169 - INFO - ======================================================================
+2026-08-05 18:28:19,169 - INFO - 
+  [float32] Evaluating baseline...
+2026-08-05 18:28:42,261 - INFO -     Accuracy:  0.9071
+2026-08-05 18:28:42,262 - INFO -     F1 Macro:  0.8960
+2026-08-05 18:28:42,262 - INFO -     Bal. Acc:  0.8875
+2026-08-05 18:28:42,262 - INFO -     CM: [[21206, 1009], [2182, 9965]]
+2026-08-05 18:28:42,262 - INFO -     Alert Recall: 0.9546
+2026-08-05 18:28:42,262 - INFO -     Fatigued Recall: 0.8204
+2026-08-05 18:28:42,263 - INFO -     Time: 23.1s
+2026-08-05 18:28:42,263 - INFO - 
+  [int16] Evaluating quantized features...
+2026-08-05 18:29:15,028 - INFO -     Accuracy:  0.9073 (+0.0002)
+2026-08-05 18:29:15,028 - INFO -     F1 Macro:  0.8962
+2026-08-05 18:29:15,028 - INFO -     Bal. Acc:  0.8875
+2026-08-05 18:29:15,029 - INFO -     CM: [[21221, 994], [2190, 9957]]
+2026-08-05 18:29:15,029 - INFO -     Time: 32.8s
+2026-08-05 18:29:15,029 - INFO - 
+  [int8] Evaluating quantized features...
+2026-08-05 18:29:52,584 - INFO -     Accuracy:  0.9053 (-0.0019)
+2026-08-05 18:29:52,584 - INFO -     F1 Macro:  0.8937
+2026-08-05 18:29:52,584 - INFO -     Bal. Acc:  0.8846
+2026-08-05 18:29:52,584 - INFO -     CM: [[21219, 996], [2259, 9888]]
+2026-08-05 18:29:52,585 - INFO -     Time: 37.6s
+2026-08-05 18:29:52,585 - INFO - 
+  [Profile] Training on full data for size/latency...
+2026-08-05 18:29:54,793 - INFO -     Trees: 250
+2026-08-05 18:29:54,793 - INFO -     Total nodes: 48272
+2026-08-05 18:29:54,794 - INFO -     Total leaves: 24261
+2026-08-05 18:29:54,794 - INFO -     Estimated C size: 471.4 KB
+2026-08-05 18:29:54,794 - INFO -     Fits ESP32 (<=200KB): NO
+2026-08-05 18:29:54,794 - INFO - 
+  [Latency] Benchmarking inference (1000 iterations)...
+2026-08-05 18:29:56,206 - INFO -     Mean:   1.397 ms
+2026-08-05 18:29:56,206 - INFO -     Median: 1.395 ms
+2026-08-05 18:29:56,206 - INFO -     P99:    1.685 ms
+2026-08-05 18:29:56,206 - INFO -     Est. ESP32-S3: 14.0 ms
+2026-08-05 18:29:56,207 - INFO -     Real-time feasible (<4s): YES
+2026-08-05 18:29:56,207 - INFO - 
+  [Scaler] StandardScaler: 84 features
+2026-08-05 18:29:56,207 - INFO -     Size: 672 bytes (0.7 KB)
+2026-08-05 18:29:56,207 - INFO - 
+  [TOTAL] Deployment size: 472.1 KB
+2026-08-05 18:29:56,235 - INFO -   Saved: results/edge_deployment/fatigue_lgbm_10cv_final.joblib
+2026-08-05 18:29:56,235 - INFO - 
+
+======================================================================
+2026-08-05 18:29:56,236 - INFO - M5: Fatigue XGB+30sCal (LOSO: 81.44%)
+2026-08-05 18:29:56,236 - INFO - ======================================================================
+2026-08-05 18:29:56,236 - INFO - 
+  [float32] Evaluating baseline...
+2026-08-05 18:30:26,395 - INFO -     Accuracy:  0.8144
+2026-08-05 18:30:26,396 - INFO -     F1 Macro:  0.7944
+2026-08-05 18:30:26,396 - INFO -     Bal. Acc:  0.7903
+2026-08-05 18:30:26,396 - INFO -     CM: [[19180, 2769], [3554, 8565]]
+2026-08-05 18:30:26,396 - INFO -     Alert Recall: 0.8738
+2026-08-05 18:30:26,397 - INFO -     Fatigued Recall: 0.7067
+2026-08-05 18:30:26,397 - INFO -     Time: 30.2s
+2026-08-05 18:30:26,397 - INFO - 
+  [int16] Evaluating quantized features...
+2026-08-05 18:30:52,598 - INFO -     Accuracy:  0.8167 (+0.0023)
+2026-08-05 18:30:52,599 - INFO -     F1 Macro:  0.7962
+2026-08-05 18:30:52,599 - INFO -     Bal. Acc:  0.7911
+2026-08-05 18:30:52,599 - INFO -     CM: [[19310, 2639], [3607, 8512]]
+2026-08-05 18:30:52,599 - INFO -     Time: 26.2s
+2026-08-05 18:30:52,600 - INFO - 
+  [int8] Evaluating quantized features...
+2026-08-05 18:31:08,841 - INFO -     Accuracy:  0.8189 (+0.0045)
+2026-08-05 18:31:08,841 - INFO -     F1 Macro:  0.7989
+2026-08-05 18:31:08,842 - INFO -     Bal. Acc:  0.7941
+2026-08-05 18:31:08,842 - INFO -     CM: [[19316, 2633], [3538, 8581]]
+2026-08-05 18:31:08,842 - INFO -     Time: 16.2s
+2026-08-05 18:31:08,842 - INFO - 
+  [Profile] Training on full data for size/latency...
+2026-08-05 18:31:10,336 - INFO -     Trees: 222
+2026-08-05 18:31:10,336 - INFO -     Total nodes: 3120
+2026-08-05 18:31:10,337 - INFO -     Total leaves: 1671
+2026-08-05 18:31:10,337 - INFO -     Estimated C size: 30.5 KB
+2026-08-05 18:31:10,337 - INFO -     Fits ESP32 (<=200KB): YES
+2026-08-05 18:31:10,337 - INFO - 
+  [Latency] Benchmarking inference (1000 iterations)...
+2026-08-05 18:31:11,257 - INFO -     Mean:   0.907 ms
+2026-08-05 18:31:11,258 - INFO -     Median: 0.853 ms
+2026-08-05 18:31:11,258 - INFO -     P99:    1.393 ms
+2026-08-05 18:31:11,258 - INFO -     Est. ESP32-S3: 9.1 ms
+2026-08-05 18:31:11,258 - INFO -     Real-time feasible (<4s): YES
+2026-08-05 18:31:11,259 - INFO - 
+  [Scaler] StandardScaler: 84 features
+2026-08-05 18:31:11,259 - INFO -     Size: 672 bytes (0.7 KB)
+2026-08-05 18:31:11,259 - INFO - 
+  [TOTAL] Deployment size: 31.1 KB
+2026-08-05 18:31:11,263 - INFO -   Saved: results/edge_deployment/fatigue_xgb_30scal_final.joblib
+2026-08-05 18:31:11,263 - INFO - 
+
+====================================================================================================
+2026-08-05 18:31:11,264 - INFO - GRAND COMPARISON: EDGE DEPLOYMENT PROFILING
+2026-08-05 18:31:11,264 - INFO - ====================================================================================================
+2026-08-05 18:31:11,264 - INFO - 
+  Model                                      float32    int16      int8       Trees    Nodes    C Size     ESP32 ms   Fit?
+2026-08-05 18:31:11,264 - INFO -   -------------------------------------------------------------------------------------------------------------------
+2026-08-05 18:31:11,265 - INFO -   M1: Stress LGBM+CW (10CV: 81.72%)          0.8172     0.8163     0.8178     451      165629   1617.5 KB    17.6 ms    NO
+2026-08-05 18:31:11,265 - INFO -   M2: Stress LGBM+CW+30sCal (LOSO: 74.00%)   0.7400     0.7403     0.7394     451      157041   1533.6 KB    14.1 ms    NO
+2026-08-05 18:31:11,265 - INFO -   M3: Stress LGBM+US+30sCal (LOSO: 69.72%)   0.6972     0.6926     0.6928     331      44939    438.9 KB    14.4 ms    NO
+2026-08-05 18:31:11,266 - INFO -   M4: Fatigue LGBM Phase4 (10CV: 90.71%)     0.9071     0.9073     0.9053     250      48272    471.4 KB    14.0 ms    NO
+2026-08-05 18:31:11,266 - INFO -   M5: Fatigue XGB+30sCal (LOSO: 81.44%)      0.8144     0.8167     0.8189     222      3120     30.5 KB    9.1 ms    YES
+2026-08-05 18:31:11,266 - INFO - 
+  Quantization Impact Summary:
+2026-08-05 18:31:11,266 - INFO -   Model                                      f32->i16     f32->i8     
+2026-08-05 18:31:11,267 - INFO -   ------------------------------------------------------------------
+2026-08-05 18:31:11,267 - INFO -   M1: Stress LGBM+CW (10CV: 81.72%)          -0.0009       +0.0006
+2026-08-05 18:31:11,267 - INFO -   M2: Stress LGBM+CW+30sCal (LOSO: 74.00%)   +0.0002       -0.0006
+2026-08-05 18:31:11,267 - INFO -   M3: Stress LGBM+US+30sCal (LOSO: 69.72%)   -0.0047       -0.0044
+2026-08-05 18:31:11,268 - INFO -   M4: Fatigue LGBM Phase4 (10CV: 90.71%)     +0.0002       -0.0019
+2026-08-05 18:31:11,268 - INFO -   M5: Fatigue XGB+30sCal (LOSO: 81.44%)      +0.0023       +0.0045
+2026-08-05 18:31:11,268 - INFO - 
+  Total time: 1574s (26.2 min)
+2026-08-05 18:31:11,270 - INFO -   Results saved to results/reports/phase6_edge_profiling.json

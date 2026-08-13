@@ -1,0 +1,70 @@
+2026-07-25 02:12:04,822 - INFO - ======================================================================
+2026-07-25 02:12:04,823 - INFO - EEG STRESS & FATIGUE DETECTION — PHASES 1, 2 & 3
+2026-07-25 02:12:04,823 - INFO - ======================================================================
+2026-07-25 02:12:04,824 - INFO - 
+============================================================
+2026-07-25 02:12:04,824 - INFO - PHASE 1: Loading SEED-VIG raw dataset
+2026-07-25 02:12:04,824 - INFO - ============================================================
+2026-07-25 02:12:39,878 - INFO - SEED-VIG (raw) loaded: 11454 epochs from 21 sessions
+2026-07-25 02:12:39,878 - INFO -   Epochs: 11454, each shape: (2, 1600)
+2026-07-25 02:12:39,879 - INFO -   Alert: 7405, Fatigued: 4049
+2026-07-25 02:12:39,879 - INFO -   Channels: FT7, FT8 (closest to frontal available)
+2026-07-25 02:12:39,879 - INFO -   Sampling rate: 200 Hz, Epoch duration: 8s
+2026-07-25 02:12:39,901 - INFO - 
+PHASE 2 & 3: Preprocessing + Feature Extraction (SEED-VIG raw)
+2026-07-25 02:12:39,901 - INFO - [SEED-VIG raw] Preprocessing 11454 epochs...
+2026-07-25 02:12:41,534 - INFO -   Progress: 2000/11454 epochs
+2026-07-25 02:12:43,384 - INFO -   Progress: 4000/11454 epochs
+2026-07-25 02:12:45,000 - INFO -   Progress: 6000/11454 epochs
+2026-07-25 02:12:46,612 - INFO -   Progress: 8000/11454 epochs
+2026-07-25 02:12:48,195 - INFO -   Progress: 10000/11454 epochs
+2026-07-25 02:12:49,538 - INFO - [SEED-VIG raw] Preprocessed: 11454 epochs -> 34362 windows (9.6s)
+2026-07-25 02:12:49,538 - INFO - [SEED-VIG raw] Extracting features...
+2026-07-25 02:12:49,572 - INFO - Extracting 84 features from 34362 windows...
+2026-07-25 02:13:59,199 - INFO -   Progress: 3436/34362 windows (10%)
+2026-07-25 02:15:10,110 - INFO -   Progress: 6872/34362 windows (20%)
+2026-07-25 02:16:23,669 - INFO -   Progress: 10308/34362 windows (30%)
+2026-07-25 02:17:25,647 - INFO -   Progress: 13744/34362 windows (40%)
+2026-07-25 02:18:37,044 - INFO -   Progress: 17180/34362 windows (50%)
+2026-07-25 02:19:42,891 - INFO -   Progress: 20616/34362 windows (60%)
+2026-07-25 02:20:47,883 - INFO -   Progress: 24052/34362 windows (70%)
+2026-07-25 02:21:52,581 - INFO -   Progress: 27488/34362 windows (80%)
+2026-07-25 02:22:57,184 - INFO -   Progress: 30924/34362 windows (90%)
+2026-07-25 02:24:00,093 - INFO -   Progress: 34360/34362 windows (100%)
+2026-07-25 02:24:00,162 - INFO -   Done! Feature matrix shape: (34362, 84)
+2026-07-25 02:24:00,162 - INFO - [SEED-VIG raw] Features extracted: (34362, 84) (670.6s)
+2026-07-25 02:24:00,309 - INFO - 
+============================================================
+2026-07-25 02:24:00,309 - INFO - PHASE 1: Loading SEED-VIG pre-extracted features
+2026-07-25 02:24:00,309 - INFO - ============================================================
+2026-07-25 02:24:00,463 - INFO - SEED-VIG (features) loaded: 11454 epochs from 21 sessions
+2026-07-25 02:24:00,463 - INFO -   Shape: X=(11454, 40), y=(11454,)
+2026-07-25 02:24:00,463 - INFO -   Alert: 7405, Fatigued: 4049
+2026-07-25 02:24:00,463 - INFO -   Feature vector: 4ch × 5bands × 2(DE+PSD) = 40 features per epoch
+2026-07-25 02:24:00,465 - INFO - 
+============================================================
+2026-07-25 02:24:00,465 - INFO - SAVING RESULTS
+2026-07-25 02:24:00,465 - INFO - ============================================================
+2026-07-25 02:24:00,477 - INFO -   Saved seed_vig_raw: X=(34362, 84), y=(34362,), classes={np.int32(0): np.int64(22215), np.int32(2): np.int64(12147)}
+2026-07-25 02:24:00,481 - INFO -   Saved seed_vig_features: X=(11454, 40), y=(11454,), classes={np.int32(0): np.int64(7405), np.int32(2): np.int64(4049)}
+2026-07-25 02:24:00,481 - INFO - 
+======================================================================
+2026-07-25 02:24:00,481 - INFO - PIPELINE COMPLETE - SUMMARY
+2026-07-25 02:24:00,481 - INFO - ======================================================================
+2026-07-25 02:24:00,481 - INFO - 
+seed_vig_raw:
+2026-07-25 02:24:00,482 - INFO -   Feature matrix: (34362, 84)
+2026-07-25 02:24:00,482 - INFO -   Features per window: 84
+2026-07-25 02:24:00,483 - INFO -   Subjects: 21
+2026-07-25 02:24:00,483 - INFO -   Class 0 (Relaxed): 22215 samples (64.6%)
+2026-07-25 02:24:00,483 - INFO -   Class 2 (Fatigued): 12147 samples (35.4%)
+2026-07-25 02:24:00,484 - INFO - 
+seed_vig_features:
+2026-07-25 02:24:00,484 - INFO -   Feature matrix: (11454, 40)
+2026-07-25 02:24:00,484 - INFO -   Features per window: 40
+2026-07-25 02:24:00,484 - INFO -   Subjects: 21
+2026-07-25 02:24:00,484 - INFO -   Class 0 (Relaxed): 7405 samples (64.6%)
+2026-07-25 02:24:00,485 - INFO -   Class 2 (Fatigued): 4049 samples (35.4%)
+2026-07-25 02:24:00,485 - INFO - 
+Total time: 715.7s (11.9 min)
+2026-07-25 02:24:00,485 - INFO - Features saved to: data/features/

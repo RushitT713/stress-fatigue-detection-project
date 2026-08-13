@@ -1,0 +1,169 @@
+2026-08-03 20:04:53,210 - INFO - ======================================================================
+2026-08-03 20:04:53,211 - INFO - EXPERIMENT K: UNIFIED 3-CLASS MODELS ON FATIGUESET
+2026-08-03 20:04:53,211 - INFO - ======================================================================
+2026-08-03 20:04:53,282 - INFO - 
+FatigueSet loaded: 7,103 samples, 12 subjects
+2026-08-03 20:04:53,286 - INFO -   Alert (0):    2,912 (41.0%)
+2026-08-03 20:04:53,286 - INFO -   Fatigued (1): 4,191 (59.0%)
+2026-08-03 20:04:54,381 - INFO - 
+============================================================
+2026-08-03 20:04:54,382 - INFO - MODEL: Unified LightGBM (Tuned)
+2026-08-03 20:04:54,382 - INFO - ============================================================
+2026-08-03 20:04:54,384 - INFO -   --- 3-Class Prediction Breakdown on FatigueSet ---
+2026-08-03 20:04:54,384 - INFO -     True Alert (2912 windows):
+2026-08-03 20:04:54,384 - INFO -       -> Predicted Relaxed  (0): 2536 (87.1%)
+2026-08-03 20:04:54,384 - INFO -       -> Predicted Stressed (1): 323 (11.1%)
+2026-08-03 20:04:54,385 - INFO -       -> Predicted Fatigued (2): 53 (1.8%)
+2026-08-03 20:04:54,385 - INFO -     True Fatigued (4191 windows):
+2026-08-03 20:04:54,385 - INFO -       -> Predicted Relaxed  (0): 2151 (51.3%)
+2026-08-03 20:04:54,385 - INFO -       -> Predicted Stressed (1): 1976 (47.1%)
+2026-08-03 20:04:54,385 - INFO -       -> Predicted Fatigued (2): 64 (1.5%)
+2026-08-03 20:04:54,385 - INFO - 
+  --- Fatigue Detection Metrics (Class 2 vs Non-2) ---
+2026-08-03 20:04:54,385 - INFO -     Accuracy:          0.4115
+2026-08-03 20:04:54,385 - INFO -     F1 Macro:          0.3037
+2026-08-03 20:04:54,386 - INFO -     Balanced Accuracy: 0.4985
+2026-08-03 20:04:54,386 - INFO -     Alert Recall:      0.9818
+2026-08-03 20:04:54,386 - INFO -     Fatigued Recall:   0.0153
+2026-08-03 20:04:54,386 - INFO -     Kappa:             -0.0024
+2026-08-03 20:04:54,386 - INFO -     Confusion Matrix:  [[2859, 53], [4127, 64]]
+2026-08-03 20:04:54,386 - INFO -     Per-Subject Acc:   mean=0.4146, std=0.0699
+2026-08-03 20:04:54,386 - INFO -     Direct 3-Class Exact Acc: 0.3660
+2026-08-03 20:04:56,627 - INFO - 
+============================================================
+2026-08-03 20:04:56,627 - INFO - MODEL: Unified XGBoost (Tuned)
+2026-08-03 20:04:56,627 - INFO - ============================================================
+2026-08-03 20:04:56,627 - INFO -   --- 3-Class Prediction Breakdown on FatigueSet ---
+2026-08-03 20:04:56,628 - INFO -     True Alert (2912 windows):
+2026-08-03 20:04:56,628 - INFO -       -> Predicted Relaxed  (0): 2530 (86.9%)
+2026-08-03 20:04:56,628 - INFO -       -> Predicted Stressed (1): 324 (11.1%)
+2026-08-03 20:04:56,628 - INFO -       -> Predicted Fatigued (2): 58 (2.0%)
+2026-08-03 20:04:56,628 - INFO -     True Fatigued (4191 windows):
+2026-08-03 20:04:56,628 - INFO -       -> Predicted Relaxed  (0): 2077 (49.6%)
+2026-08-03 20:04:56,628 - INFO -       -> Predicted Stressed (1): 2074 (49.5%)
+2026-08-03 20:04:56,628 - INFO -       -> Predicted Fatigued (2): 40 (1.0%)
+2026-08-03 20:04:56,629 - INFO - 
+  --- Fatigue Detection Metrics (Class 2 vs Non-2) ---
+2026-08-03 20:04:56,629 - INFO -     Accuracy:          0.4074
+2026-08-03 20:04:56,629 - INFO -     F1 Macro:          0.2971
+2026-08-03 20:04:56,629 - INFO -     Balanced Accuracy: 0.4948
+2026-08-03 20:04:56,629 - INFO -     Alert Recall:      0.9801
+2026-08-03 20:04:56,629 - INFO -     Fatigued Recall:   0.0095
+2026-08-03 20:04:56,629 - INFO -     Kappa:             -0.0085
+2026-08-03 20:04:56,629 - INFO -     Confusion Matrix:  [[2854, 58], [4151, 40]]
+2026-08-03 20:04:56,630 - INFO -     Per-Subject Acc:   mean=0.4126, std=0.0730
+2026-08-03 20:04:56,630 - INFO -     Direct 3-Class Exact Acc: 0.3618
+2026-08-03 20:04:56,695 - INFO - 
+============================================================
+2026-08-03 20:04:56,695 - INFO - MODEL: Unified LightGBM (Default)
+2026-08-03 20:04:56,695 - INFO - ============================================================
+2026-08-03 20:04:56,695 - INFO -   --- 3-Class Prediction Breakdown on FatigueSet ---
+2026-08-03 20:04:56,695 - INFO -     True Alert (2912 windows):
+2026-08-03 20:04:56,696 - INFO -       -> Predicted Relaxed  (0): 2544 (87.4%)
+2026-08-03 20:04:56,696 - INFO -       -> Predicted Stressed (1): 305 (10.5%)
+2026-08-03 20:04:56,696 - INFO -       -> Predicted Fatigued (2): 63 (2.2%)
+2026-08-03 20:04:56,696 - INFO -     True Fatigued (4191 windows):
+2026-08-03 20:04:56,696 - INFO -       -> Predicted Relaxed  (0): 2117 (50.5%)
+2026-08-03 20:04:56,696 - INFO -       -> Predicted Stressed (1): 1976 (47.1%)
+2026-08-03 20:04:56,696 - INFO -       -> Predicted Fatigued (2): 98 (2.3%)
+2026-08-03 20:04:56,696 - INFO - 
+  --- Fatigue Detection Metrics (Class 2 vs Non-2) ---
+2026-08-03 20:04:56,696 - INFO -     Accuracy:          0.4149
+2026-08-03 20:04:56,697 - INFO -     F1 Macro:          0.3116
+2026-08-03 20:04:56,697 - INFO -     Balanced Accuracy: 0.5009
+2026-08-03 20:04:56,697 - INFO -     Alert Recall:      0.9784
+2026-08-03 20:04:56,697 - INFO -     Fatigued Recall:   0.0234
+2026-08-03 20:04:56,697 - INFO -     Kappa:             0.0014
+2026-08-03 20:04:56,697 - INFO -     Confusion Matrix:  [[2849, 63], [4093, 98]]
+2026-08-03 20:04:56,697 - INFO -     Per-Subject Acc:   mean=0.4191, std=0.0633
+2026-08-03 20:04:56,697 - INFO -     Direct 3-Class Exact Acc: 0.3720
+2026-08-03 20:04:56,752 - INFO - 
+============================================================
+2026-08-03 20:04:56,752 - INFO - MODEL: Unified XGBoost (Default)
+2026-08-03 20:04:56,753 - INFO - ============================================================
+2026-08-03 20:04:56,753 - INFO -   --- 3-Class Prediction Breakdown on FatigueSet ---
+2026-08-03 20:04:56,753 - INFO -     True Alert (2912 windows):
+2026-08-03 20:04:56,753 - INFO -       -> Predicted Relaxed  (0): 2611 (89.7%)
+2026-08-03 20:04:56,753 - INFO -       -> Predicted Stressed (1): 250 (8.6%)
+2026-08-03 20:04:56,753 - INFO -       -> Predicted Fatigued (2): 51 (1.8%)
+2026-08-03 20:04:56,753 - INFO -     True Fatigued (4191 windows):
+2026-08-03 20:04:56,753 - INFO -       -> Predicted Relaxed  (0): 2694 (64.3%)
+2026-08-03 20:04:56,753 - INFO -       -> Predicted Stressed (1): 1462 (34.9%)
+2026-08-03 20:04:56,753 - INFO -       -> Predicted Fatigued (2): 35 (0.8%)
+2026-08-03 20:04:56,754 - INFO - 
+  --- Fatigue Detection Metrics (Class 2 vs Non-2) ---
+2026-08-03 20:04:56,754 - INFO -     Accuracy:          0.4077
+2026-08-03 20:04:56,754 - INFO -     F1 Macro:          0.2963
+2026-08-03 20:04:56,754 - INFO -     Balanced Accuracy: 0.4954
+2026-08-03 20:04:56,754 - INFO -     Alert Recall:      0.9825
+2026-08-03 20:04:56,754 - INFO -     Fatigued Recall:   0.0084
+2026-08-03 20:04:56,754 - INFO -     Kappa:             -0.0075
+2026-08-03 20:04:56,754 - INFO -     Confusion Matrix:  [[2861, 51], [4156, 35]]
+2026-08-03 20:04:56,755 - INFO -     Per-Subject Acc:   mean=0.4114, std=0.0702
+2026-08-03 20:04:56,755 - INFO -     Direct 3-Class Exact Acc: 0.3725
+2026-08-03 20:04:58,759 - INFO - 
+============================================================
+2026-08-03 20:04:58,759 - INFO - MODEL: Unified RandomForest (Default)
+2026-08-03 20:04:58,759 - INFO - ============================================================
+2026-08-03 20:04:58,759 - INFO -   --- 3-Class Prediction Breakdown on FatigueSet ---
+2026-08-03 20:04:58,760 - INFO -     True Alert (2912 windows):
+2026-08-03 20:04:58,760 - INFO -       -> Predicted Relaxed  (0): 2644 (90.8%)
+2026-08-03 20:04:58,760 - INFO -       -> Predicted Stressed (1): 238 (8.2%)
+2026-08-03 20:04:58,760 - INFO -       -> Predicted Fatigued (2): 30 (1.0%)
+2026-08-03 20:04:58,760 - INFO -     True Fatigued (4191 windows):
+2026-08-03 20:04:58,760 - INFO -       -> Predicted Relaxed  (0): 3005 (71.7%)
+2026-08-03 20:04:58,760 - INFO -       -> Predicted Stressed (1): 1168 (27.9%)
+2026-08-03 20:04:58,761 - INFO -       -> Predicted Fatigued (2): 18 (0.4%)
+2026-08-03 20:04:58,761 - INFO - 
+  --- Fatigue Detection Metrics (Class 2 vs Non-2) ---
+2026-08-03 20:04:58,761 - INFO -     Accuracy:          0.4083
+2026-08-03 20:04:58,761 - INFO -     F1 Macro:          0.2934
+2026-08-03 20:04:58,761 - INFO -     Balanced Accuracy: 0.4970
+2026-08-03 20:04:58,761 - INFO -     Alert Recall:      0.9897
+2026-08-03 20:04:58,761 - INFO -     Fatigued Recall:   0.0043
+2026-08-03 20:04:58,761 - INFO -     Kappa:             -0.0049
+2026-08-03 20:04:58,761 - INFO -     Confusion Matrix:  [[2882, 30], [4173, 18]]
+2026-08-03 20:04:58,761 - INFO -     Per-Subject Acc:   mean=0.4131, std=0.0757
+2026-08-03 20:04:58,762 - INFO -     Direct 3-Class Exact Acc: 0.3748
+2026-08-03 20:05:11,011 - INFO - 
+============================================================
+2026-08-03 20:05:11,011 - INFO - MODEL: Unified SVM (Default)
+2026-08-03 20:05:11,011 - INFO - ============================================================
+2026-08-03 20:05:11,011 - INFO -   --- 3-Class Prediction Breakdown on FatigueSet ---
+2026-08-03 20:05:11,011 - INFO -     True Alert (2912 windows):
+2026-08-03 20:05:11,012 - INFO -       -> Predicted Relaxed  (0): 2438 (83.7%)
+2026-08-03 20:05:11,012 - INFO -       -> Predicted Stressed (1): 269 (9.2%)
+2026-08-03 20:05:11,012 - INFO -       -> Predicted Fatigued (2): 205 (7.0%)
+2026-08-03 20:05:11,012 - INFO -     True Fatigued (4191 windows):
+2026-08-03 20:05:11,012 - INFO -       -> Predicted Relaxed  (0): 2034 (48.5%)
+2026-08-03 20:05:11,012 - INFO -       -> Predicted Stressed (1): 2049 (48.9%)
+2026-08-03 20:05:11,012 - INFO -       -> Predicted Fatigued (2): 108 (2.6%)
+2026-08-03 20:05:11,012 - INFO - 
+  --- Fatigue Detection Metrics (Class 2 vs Non-2) ---
+2026-08-03 20:05:11,012 - INFO -     Accuracy:          0.3963
+2026-08-03 20:05:11,013 - INFO -     F1 Macro:          0.3030
+2026-08-03 20:05:11,013 - INFO -     Balanced Accuracy: 0.4777
+2026-08-03 20:05:11,013 - INFO -     Alert Recall:      0.9296
+2026-08-03 20:05:11,013 - INFO -     Fatigued Recall:   0.0258
+2026-08-03 20:05:11,013 - INFO -     Kappa:             -0.0371
+2026-08-03 20:05:11,013 - INFO -     Confusion Matrix:  [[2707, 205], [4083, 108]]
+2026-08-03 20:05:11,013 - INFO -     Per-Subject Acc:   mean=0.3979, std=0.0728
+2026-08-03 20:05:11,013 - INFO -     Direct 3-Class Exact Acc: 0.3584
+2026-08-03 20:05:11,014 - INFO - 
+
+================================================================================
+2026-08-03 20:05:11,014 - INFO - GRAND COMPARISON: UNIFIED 3-CLASS MODELS ON FATIGUESET
+2026-08-03 20:05:11,014 - INFO - ================================================================================
+2026-08-03 20:05:11,014 - INFO -   Model                            Bin Acc    Bal Acc    F1         Alert Rec    Fatigue Rec  Exact 3C
+2026-08-03 20:05:11,014 - INFO -   ----------------------------------------------------------------------------------------
+2026-08-03 20:05:11,014 - INFO -   Unified LightGBM (Tuned)         0.4115     0.4985     0.3037     0.9818       0.0153       0.3660
+2026-08-03 20:05:11,014 - INFO -   Unified XGBoost (Tuned)          0.4074     0.4948     0.2971     0.9801       0.0095       0.3618
+2026-08-03 20:05:11,014 - INFO -   Unified LightGBM (Default)       0.4149     0.5009     0.3116     0.9784       0.0234       0.3720
+2026-08-03 20:05:11,014 - INFO -   Unified XGBoost (Default)        0.4077     0.4954     0.2963     0.9825       0.0084       0.3725
+2026-08-03 20:05:11,015 - INFO -   Unified RandomForest (Default)   0.4083     0.4970     0.2934     0.9897       0.0043       0.3748
+2026-08-03 20:05:11,015 - INFO -   Unified SVM (Default)            0.3963     0.4777     0.3030     0.9296       0.0258       0.3584
+2026-08-03 20:05:11,048 - INFO -   ----------------------------------------------------------------------------------------
+2026-08-03 20:05:11,049 - INFO -   [Baseline] Dedicated Fat XGB     0.6330     N/A        0.6299     0.8839       0.4586       0.6330
+2026-08-03 20:05:11,049 - INFO - 
+Total time: 17.8s
+2026-08-03 20:05:11,051 - INFO - Results saved to results/reports/exp_k_unified_fatigueset.json

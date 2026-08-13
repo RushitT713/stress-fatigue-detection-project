@@ -1,0 +1,83 @@
+2026-08-01 00:05:39,678 - INFO - ======================================================================
+2026-08-01 00:05:39,680 - INFO - EXPERIMENT E: OPTUNA TUNING WITH GroupKFold OBJECTIVE
+2026-08-01 00:05:39,680 - INFO - Trials per model: 100
+2026-08-01 00:05:39,680 - INFO - ======================================================================
+2026-08-01 00:05:39,680 - INFO - 
+============================================================
+2026-08-01 00:05:39,680 - INFO - PART 1: STRESS (SAM40-only) — XGBoost + LightGBM
+2026-08-01 00:05:39,680 - INFO - ============================================================
+2026-08-01 00:05:39,720 - INFO -   5,280 samples, 40 subjects
+2026-08-01 00:05:39,720 - INFO -     Relaxed: 1,320 (25.0%)
+2026-08-01 00:05:39,721 - INFO -     Stressed: 3,960 (75.0%)
+2026-08-01 00:05:39,721 - INFO - 
+  [1/4] Tuning Stress XGBoost (GroupKFold)...
+2026-08-01 00:21:51,745 - INFO -     Best GroupKFold accuracy: 0.7591
+2026-08-01 00:21:51,746 - INFO -     Best params: {'n_estimators': 466, 'max_depth': 4, 'learning_rate': 0.010157727444047773, 'subsample': 0.8533501456346488, 'colsample_bytree': 0.4249687558150316, 'reg_alpha': 0.4831282232942685, 'reg_lambda': 0.01504780067846905, 'min_child_weight': 1, 'gamma': 0.8026844416107903, 'scale_pos_weight': 1.3280515759076876}
+2026-08-01 00:21:51,746 - INFO -     Time: 972s
+2026-08-01 00:21:51,747 - INFO - 
+  Evaluating tuned Stress XGBoost with LOSO...
+2026-08-01 00:22:19,949 - INFO -     LOSO Accuracy: 0.7515
+2026-08-01 00:22:19,949 - INFO -     LOSO F1: 0.5338
+2026-08-01 00:22:19,950 - INFO -     CM: [[180, 1140], [172, 3788]]
+2026-08-01 00:22:20,675 - INFO - 
+  [2/4] Tuning Stress LightGBM (GroupKFold)...
+2026-08-01 00:26:33,047 - INFO -     Best GroupKFold accuracy: 0.7583
+2026-08-01 00:26:33,047 - INFO -     Best params: {'n_estimators': 117, 'max_depth': 3, 'learning_rate': 0.030945206086055197, 'subsample': 0.7853818689893453, 'colsample_bytree': 0.35451357265593303, 'reg_alpha': 1.8464851521883767, 'reg_lambda': 0.0010583812695483374, 'min_child_samples': 48, 'num_leaves': 50, 'class_weight': None}
+2026-08-01 00:26:33,048 - INFO -     Time: 252s
+2026-08-01 00:26:33,048 - INFO - 
+  Evaluating tuned Stress LightGBM with LOSO...
+2026-08-01 00:26:35,907 - INFO -     LOSO Accuracy: 0.7509
+2026-08-01 00:26:35,907 - INFO -     LOSO F1: 0.5470
+2026-08-01 00:26:35,907 - INFO -     CM: [[211, 1109], [206, 3754]]
+2026-08-01 00:26:35,985 - INFO - 
+
+============================================================
+2026-08-01 00:26:35,985 - INFO - PART 2: FATIGUE (SEED-VIG) — XGBoost + LightGBM
+2026-08-01 00:26:35,985 - INFO - ============================================================
+2026-08-01 00:26:36,082 - INFO -   34,362 samples, 21 subjects
+2026-08-01 00:26:36,083 - INFO -     Alert: 22,215 (64.6%)
+2026-08-01 00:26:36,083 - INFO -     Fatigued: 12,147 (35.4%)
+2026-08-01 00:26:36,083 - INFO - 
+  [3/4] Tuning Fatigue XGBoost (GroupKFold)...
+2026-08-01 01:06:06,633 - INFO -     Best GroupKFold accuracy: 0.7978
+2026-08-01 01:06:06,633 - INFO -     Best params: {'n_estimators': 294, 'max_depth': 6, 'learning_rate': 0.018778111185256362, 'subsample': 0.637593486106938, 'colsample_bytree': 0.5129480416412633, 'reg_alpha': 0.07747941361985809, 'reg_lambda': 0.0002484175153027025, 'min_child_weight': 10, 'gamma': 0.6313101548883746}
+2026-08-01 01:06:06,634 - INFO -     Time: 2371s
+2026-08-01 01:06:06,634 - INFO - 
+  Evaluating tuned Fatigue XGBoost with LOSO...
+2026-08-01 01:06:52,230 - INFO -     LOSO Accuracy: 0.7944
+2026-08-01 01:06:52,231 - INFO -     LOSO F1: 0.7754
+2026-08-01 01:06:52,231 - INFO -     CM: [[18653, 3562], [3502, 8645]]
+2026-08-01 01:06:54,383 - INFO - 
+  [4/4] Tuning Fatigue LightGBM (GroupKFold)...
+2026-08-01 01:27:09,457 - INFO -     Best GroupKFold accuracy: 0.7980
+2026-08-01 01:27:09,458 - INFO -     Best params: {'n_estimators': 456, 'max_depth': 7, 'learning_rate': 0.01290268229938094, 'subsample': 0.9300837628211488, 'colsample_bytree': 0.33725711581438333, 'reg_alpha': 0.010495741830238468, 'reg_lambda': 0.00018071118152930638, 'min_child_samples': 39, 'num_leaves': 71, 'class_weight': None}
+2026-08-01 01:27:09,458 - INFO -     Time: 1215s
+2026-08-01 01:27:09,458 - INFO - 
+  Evaluating tuned Fatigue LightGBM with LOSO...
+2026-08-01 01:27:40,828 - INFO -     LOSO Accuracy: 0.7938
+2026-08-01 01:27:40,828 - INFO -     LOSO F1: 0.7751
+2026-08-01 01:27:40,829 - INFO -     CM: [[18594, 3621], [3463, 8684]]
+2026-08-01 01:27:42,384 - INFO - 
+
+======================================================================
+2026-08-01 01:27:42,385 - INFO - EXPERIMENT E: GRAND COMPARISON
+2026-08-01 01:27:42,385 - INFO - GroupKFold-Tuned vs Previous 10Fold-Tuned vs Default
+2026-08-01 01:27:42,385 - INFO - ======================================================================
+2026-08-01 01:27:42,385 - INFO - 
+  STRESS (SAM40-only) — LOSO Accuracy:
+2026-08-01 01:27:42,386 - INFO -     Model                               Previous LOSO   New LOSO
+2026-08-01 01:27:42,386 - INFO -     ------------------------------------------------------------
+2026-08-01 01:27:42,386 - INFO -     XGBoost (default, Exp C)            0.7335         
+2026-08-01 01:27:42,386 - INFO -     XGBoost (GKF-tuned)                                 0.7515
+2026-08-01 01:27:42,386 - INFO -     LightGBM (GKF-tuned)                                0.7509
+2026-08-01 01:27:42,386 - INFO - 
+  FATIGUE (SEED-VIG) — LOSO Accuracy:
+2026-08-01 01:27:42,386 - INFO -     Model                               Previous LOSO   New LOSO
+2026-08-01 01:27:42,387 - INFO -     ------------------------------------------------------------
+2026-08-01 01:27:42,387 - INFO -     XGBoost (10F-tuned, Phase 4C)       0.7839         
+2026-08-01 01:27:42,387 - INFO -     LightGBM (10F-tuned, Phase 4C)      0.7829         
+2026-08-01 01:27:42,387 - INFO -     XGBoost (GKF-tuned)                                 0.7944
+2026-08-01 01:27:42,387 - INFO -     LightGBM (GKF-tuned)                                0.7938
+2026-08-01 01:27:42,388 - INFO - 
+  Total time: 4923s (82.0 min)
+2026-08-01 01:27:42,389 - INFO -   Results saved to results/reports/exp_e_groupkfold_tuning.json

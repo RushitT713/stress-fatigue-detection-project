@@ -1,0 +1,151 @@
+# config.yaml
+# Configuration for EEG Stress & Fatigue Detection Pipeline
+# ============================================================
+# VERIFIED dataset details from deep inspection (2026-07-25)
+
+paths:
+  project_root: "."                     # Will be resolved to absolute at runtime
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  features: "data/features"
+  models: "results/models"
+  figures: "results/figures"
+  reports: "results/reports"
+
+# ============================================================
+# DATASET SPECIFICATIONS (verified from inspection)
+# ============================================================
+datasets:
+  deap:
+    # Format: pickle (.dat), 32 subject files (s01.dat - s32.dat)
+    # Each file: dict with 'data' (40, 40, 8064) and 'labels' (40, 4)
+    #   data: (40 trials, 40 channels, 8064 samples)
+    #     40 channels = 32 EEG + 8 peripheral
+    #     8064 samples at 128 Hz = 63.0 seconds (3s baseline + 60s trial)
+    #   labels: (valence, arousal, dominance, liking) each 1-9 scale
+    # NOTE: This is PREPROCESSED data (not raw), already downsampled to 128Hz,
+    #       bandpass filtered, and artifacts removed by the DEAP team.
+    path: "DEAP/data_preprocessed_python"
+    sampling_rate: 128
+    num_subjects: 32
+    trials_per_subject: 40
+    total_channels: 40           # 32 EEG + 8 peripheral
+    baseline_seconds: 3          # First 3 seconds are baseline
+    # Channel order (0-indexed):
+    # 0:Fp1, 1:AF3, 2:F3, 3:F7, 4:FC5, 5:FC1, 6:C3, 7:T7,
+    # 8:CP5, 9:CP1, 10:P3, 11:P7, 12:PO3, 13:O1, 14:Oz, 15:Pz,
+    # 16:Fp2, 17:AF4, 18:Fz, 19:F4, 20:F8, 21:FC6, 22:FC2, 23:Cz,
+    # 24:C4, 25:T8, 26:CP6, 27:CP2, 28:P4, 29:P8, 30:PO4, 31:O2,
+    # 32:hEOG, 33:vEOG, 34:zEMG, 35:tEMG, 36:GSR, 37:Resp, 38:Pleth, 39:Temp
+    frontal_channel_indices: [0, 16]   # Fp1, Fp2
+    frontal_channel_names: ["Fp1", "Fp2"]
+    # Label mapping:
+    #   Stressed: valence <= 4 AND arousal >= 5
+    #   Relaxed:  valence >= 5 AND arousal <= 4
+    # Verified distribution: 209 stressed, 180 relaxed, 891 ambiguous out of 1280 total
+
+  sam40:
+    # Format: MATLAB .mat files, one per trial
+    # Naming: {Task}_sub_{SubjectID}_trial{TrialNum}.mat
+    # Tasks: Arithmetic, Mirror_image, Stroop, Relax
+    # Each file: dict with 'Data' (32, 3200)
+    #   32 channels (Emotiv EPOC Flex), 3200 samples
+    #   3200 / 128 Hz = 25 seconds per trial
+    # Subjects: 40 (sub_1 to sub_40), 3 trials each, 4 tasks = 480 files
+    # NOTE: This is RAW data, needs filtering.
+    path: "SAM40/raw_data"
+    sampling_rate: 128
+    num_subjects: 40
+    trials_per_task: 3
+    total_files: 480
+    total_channels: 32
+    # Channel order from Coordinates.locs (0-indexed):
+    # 0:Cz, 1:Fz, 2:Fp1, 3:F7, 4:F3, 5:FC1, 6:C3, 7:FC5,
+    # 8:FT9, 9:T7, 10:CP5, 11:CP1, 12:P3, 13:P7, 14:PO9, 15:O1,
+    # 16:Pz, 17:Oz, 18:O2, 19:PO10, 20:P8, 21:P4, 22:CP2, 23:CP6,
+    # 24:T8, 25:FT10, 26:FC6, 27:C4, 28:FC2, 29:F4, 30:F8, 31:Fp2
+    frontal_channel_indices: [2, 31]   # Fp1, Fp2
+    frontal_channel_names: ["Fp1", "Fp2"]
+    tasks:
+      stressed: ["Arithmetic", "Stroop", "Mirror_image"]
+      relaxed: ["Relax"]
+
+  seed_vig:
+    # Format: MATLAB .mat files, one per session (23 sessions total)
+    # Each file: struct with EEG.data (1416000, 17), EEG.sample_rate=200
+    # 17 channels: FT7, FT8, T7, T8, TP7, TP8, CP1, CP2, P1, PZ, P2, PO3, POZ, PO4, O1, OZ, O2
+    # *** CRITICAL: NO frontal channels (Fp1/Fp2) in raw data! ***
+    #
+    # However, Forehead_EEG/ contains PRE-EXTRACTED features from 4 forehead electrodes:
+    #   EEG_Feature_5Bands/: (4, 885, 5) — PSD/DE for 4 channels x 885 epochs x 5 bands
+    #   Bands: delta(1-4), theta(4-8), alpha(8-14), beta(14-31), gamma(31-50)
+    #
+    # perclos_labels/: (885, 1) — continuous vigilance labels (0=awake, 1=drowsy)
+    # Each session = 885 epochs x 8 seconds/epoch = 7080 seconds = 118 minutes
+    #
+    # Strategy: Use pre-extracted Forehead EEG features (PSD/DE from 4 frontal channels)
+    # This is the closest match to our 2-electrode headband scenario.
+    #
+    # Verified distribution (all 23 sessions):
+    #   Total epochs: 20355
+    #   Alert (PERCLOS <= 0.35): 7405 (36.4%)
+    #   Fatigued (PERCLOS >= 0.70): 4049 (19.9%)
+    #   Middle (discarded): 8901
+    raw_data_path: "SEED-VIG_Official/Raw_Data"
+    forehead_features_path: "SEED-VIG_Official/Forehead_EEG/EEG_Feature_5Bands"
+    perclos_labels_path: "SEED-VIG_Official/perclos_labels"
+    eeg_features_path: "SEED-VIG_Official/EEG_Feature_5Bands"
+    sampling_rate: 200
+    num_sessions: 23
+    epochs_per_session: 885
+    epoch_duration_sec: 8
+    raw_channels: 17
+    forehead_channels: 4
+    # Raw channel names (NO frontal):
+    raw_channel_names: ["FT7", "FT8", "T7", "T8", "TP7", "TP8", "CP1", "CP2", 
+                         "P1", "PZ", "P2", "PO3", "POZ", "PO4", "O1", "OZ", "O2"]
+
+# ============================================================
+# PREPROCESSING PARAMETERS
+# ============================================================
+preprocessing:
+  target_fs: 128                 # Resample all datasets to 128Hz for consistency
+  bandpass:
+    lowcut: 0.5
+    highcut: 45.0
+    order: 4
+  notch: 50.0                   # 50Hz powerline (India/EU/Asia)
+  window_size_sec: 4.0           # 4-second windows
+  overlap_ratio: 0.5             # 50% overlap => 2-second stride
+  # Calculated: window = 512 samples, stride = 256 samples at 128Hz
+
+# ============================================================
+# FEATURE EXTRACTION PARAMETERS
+# ============================================================
+feature_extraction:
+  bands:
+    delta: [0.5, 4.0]
+    theta: [4.0, 8.0]
+    alpha: [8.0, 13.0]
+    beta: [13.0, 30.0]
+    gamma: [30.0, 45.0]
+  welch_nperseg_sec: 2.0         # Welch segment length in seconds
+  sample_entropy_m: 2            # Embedding dimension for sample entropy
+  sample_entropy_r_factor: 0.2   # Tolerance factor (r = factor * std)
+
+# ============================================================
+# CLASSIFICATION
+# ============================================================
+classification:
+  classes: ["Relaxed", "Stressed", "Fatigued"]
+  class_labels: [0, 1, 2]
+  random_seed: 42
+
+# ============================================================
+# EDGE DEPLOYMENT CONSTRAINTS
+# ============================================================
+edge:
+  target_device: "ESP32-S3"
+  max_model_size_kb: 200
+  quantization: "int8"
+  max_sram_kb: 512

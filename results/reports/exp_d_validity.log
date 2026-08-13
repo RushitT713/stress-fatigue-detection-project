@@ -1,0 +1,193 @@
+2026-07-30 21:51:03,186 - INFO - ======================================================================
+2026-07-30 21:51:03,187 - INFO - CHECK 1: DATASET ORIGIN CLASSIFIER (Domain Leakage Test)
+2026-07-30 21:51:03,187 - INFO - Can the 84 features distinguish SAM40 vs SEED-VIG?
+2026-07-30 21:51:03,188 - INFO - If accuracy > 95%, the unified model has a shortcut.
+2026-07-30 21:51:03,188 - INFO - ======================================================================
+2026-07-30 21:51:03,188 - INFO - 
+  SAM40: 5,280 samples
+2026-07-30 21:51:03,188 - INFO -   SEED-VIG: 34,362 samples
+2026-07-30 21:51:03,188 - INFO -   Total: 39,642 samples
+2026-07-30 21:51:03,189 - INFO - 
+  [1/2] Standard 10-Fold CV on dataset origin...
+2026-07-30 21:51:16,213 - INFO -     Accuracy: 0.9990 +/- 0.0005
+2026-07-30 21:51:16,213 - INFO -     CM: [[5259, 21], [19, 34343]]
+2026-07-30 21:51:16,214 - INFO -     Time: 13s
+2026-07-30 21:51:16,214 - INFO - 
+  [2/2] StratifiedGroupKFold on dataset origin (by subject)...
+2026-07-30 21:51:28,343 - INFO -     Accuracy: 0.9952 +/- 0.0068
+2026-07-30 21:51:28,343 - INFO -     CM: [[5137, 143], [43, 34319]]
+2026-07-30 21:51:28,343 - INFO -     Time: 12s
+2026-07-30 21:51:28,385 - INFO -   The features CAN distinguish datasets — unified accuracy is partly inflated.
+2026-07-30 21:51:28,386 - INFO - 
+  Training full domain classifier for feature importance...
+2026-07-30 21:51:29,720 - INFO - 
+  Top 20 features for DOMAIN classification (SAM40 vs SEED-VIG):
+2026-07-30 21:51:29,721 - INFO -      1. ch1_gamma_power                     importance=0.2079
+2026-07-30 21:51:29,721 - INFO -      2. coherence_beta                      importance=0.1881
+2026-07-30 21:51:29,721 - INFO -      3. theta_diff                          importance=0.1564
+2026-07-30 21:51:29,721 - INFO -      4. ch1_gamma_de                        importance=0.1048
+2026-07-30 21:51:29,721 - INFO -      5. ch1_ptp                             importance=0.0888
+2026-07-30 21:51:29,721 - INFO -      6. ch0_beta_de                         importance=0.0321
+2026-07-30 21:51:29,722 - INFO -      7. beta_diff                           importance=0.0290
+2026-07-30 21:51:29,722 - INFO -      8. coherence_theta                     importance=0.0290
+2026-07-30 21:51:29,722 - INFO -      9. ch0_skewness                        importance=0.0101
+2026-07-30 21:51:29,722 - INFO -     10. ch1_beta_de                         importance=0.0098
+2026-07-30 21:51:29,722 - INFO -     11. ch1_hjorth_activity                 importance=0.0082
+2026-07-30 21:51:29,722 - INFO -     12. ch1_skewness                        importance=0.0079
+2026-07-30 21:51:29,723 - INFO -     13. gamma_asymmetry                     importance=0.0072
+2026-07-30 21:51:29,723 - INFO -     14. ch1_theta_de                        importance=0.0065
+2026-07-30 21:51:29,723 - INFO -     15. coherence_alpha                     importance=0.0054
+2026-07-30 21:51:29,723 - INFO -     16. ch1_delta_rel_power                 importance=0.0051
+2026-07-30 21:51:29,723 - INFO -     17. gamma_diff                          importance=0.0050
+2026-07-30 21:51:29,723 - INFO -     18. alpha_asymmetry                     importance=0.0049
+2026-07-30 21:51:29,724 - INFO -     19. ch0_gamma_de                        importance=0.0047
+2026-07-30 21:51:29,724 - INFO -     20. ch1_alpha_rel_power                 importance=0.0043
+2026-07-30 21:51:29,724 - INFO - 
+
+======================================================================
+2026-07-30 21:51:29,724 - INFO - CHECK 2: CLASS WEIGHTING — SAM40-only Stress
+2026-07-30 21:51:29,724 - INFO - SAM40 is 75% Stressed / 25% Relaxed — testing balanced weights
+2026-07-30 21:51:29,724 - INFO - ======================================================================
+2026-07-30 21:51:29,726 - INFO - 
+  --- XGBoost (no weight) ---
+2026-07-30 21:51:29,727 - INFO -   GroupKFold...
+2026-07-30 21:51:40,966 - INFO -     Accuracy: 0.7331, F1: 0.5666
+2026-07-30 21:51:40,966 - INFO -     CM: [[328, 992], [417, 3543]]
+2026-07-30 21:51:40,967 - INFO -   LOSO-CV...
+2026-07-30 21:52:27,123 - INFO -     Accuracy: 0.7322, F1: 0.5742
+2026-07-30 21:52:27,124 - INFO -     CM: [[325, 995], [419, 3541]]
+2026-07-30 21:52:27,124 - INFO -     Per-class: Relaxed=0.3149, Stressed=0.8336
+2026-07-30 21:52:27,124 - INFO - 
+  --- XGBoost (balanced) ---
+2026-07-30 21:52:27,124 - INFO -   GroupKFold...
+2026-07-30 21:52:39,542 - INFO -     Accuracy: 0.7464, F1: 0.5507
+2026-07-30 21:52:39,542 - INFO -     CM: [[251, 1069], [270, 3690]]
+2026-07-30 21:52:39,542 - INFO -   LOSO-CV...
+2026-07-30 21:53:30,620 - INFO -     Accuracy: 0.7451, F1: 0.5520
+2026-07-30 21:53:30,620 - INFO -     CM: [[234, 1086], [260, 3700]]
+2026-07-30 21:53:30,620 - INFO -     Per-class: Relaxed=0.2580, Stressed=0.8461
+2026-07-30 21:53:30,620 - INFO - 
+  --- LightGBM (balanced) ---
+2026-07-30 21:53:30,620 - INFO -   GroupKFold...
+2026-07-30 21:53:33,674 - INFO -     Accuracy: 0.6994, F1: 0.5831
+2026-07-30 21:53:33,674 - INFO -     CM: [[492, 828], [759, 3201]]
+2026-07-30 21:53:33,674 - INFO -   LOSO-CV...
+2026-07-30 21:53:46,836 - INFO -     Accuracy: 0.6972, F1: 0.5887
+2026-07-30 21:53:46,837 - INFO -     CM: [[485, 835], [764, 3196]]
+2026-07-30 21:53:46,837 - INFO -     Per-class: Relaxed=0.3776, Stressed=0.7999
+2026-07-30 21:53:46,837 - INFO - 
+
+======================================================================
+2026-07-30 21:53:46,838 - INFO - CHECK 2B: CLASS WEIGHTING — Unified (no DEAP)
+2026-07-30 21:53:46,838 - INFO - Class distribution: Relaxed=23535, Stressed=3960, Fatigued=12147
+2026-07-30 21:53:46,839 - INFO - ======================================================================
+2026-07-30 21:53:46,839 - INFO - 
+  --- LightGBM (no weight) ---
+2026-07-30 21:53:46,839 - INFO -   GroupKFold...
+2026-07-30 21:55:58,402 - INFO -     Accuracy: 0.7676, F1: 0.7676
+2026-07-30 21:55:58,402 - INFO -     CM: [[18598, 971, 3966], [568, 3387, 5], [3469, 7, 8671]]
+2026-07-30 21:55:58,402 - INFO -   LOSO-CV...
+2026-07-30 22:05:27,023 - INFO -     Accuracy: 0.7694, F1: 0.7677
+2026-07-30 22:05:27,024 - INFO -     CM: [[18509, 979, 4047], [623, 3326, 11], [3472, 9, 8666]]
+2026-07-30 22:05:27,024 - INFO - 
+  --- LightGBM (balanced) ---
+2026-07-30 22:05:27,024 - INFO -   GroupKFold...
+2026-07-30 22:06:56,197 - INFO -     Accuracy: 0.7667, F1: 0.7702
+2026-07-30 22:06:56,197 - INFO -     CM: [[18280, 1060, 4195], [441, 3517, 2], [3310, 9, 8828]]
+2026-07-30 22:06:56,198 - INFO -   LOSO-CV...
+2026-07-30 22:20:06,623 - INFO -     Accuracy: 0.7701, F1: 0.7733
+2026-07-30 22:20:06,623 - INFO -     CM: [[18200, 1056, 4279], [447, 3502, 11], [3309, 12, 8826]]
+2026-07-30 22:20:06,623 - INFO - 
+
+======================================================================
+2026-07-30 22:20:06,623 - INFO - CHECK 3: FEATURE IMPORTANCE
+2026-07-30 22:20:06,624 - INFO - ======================================================================
+2026-07-30 22:20:06,647 - INFO - 
+  --- Unified LightGBM (no DEAP) ---
+2026-07-30 22:20:13,768 - INFO -   Top 20 features:
+2026-07-30 22:20:13,768 - INFO -      1. coherence_beta                           importance=2737.0000
+2026-07-30 22:20:13,768 - INFO -      2. coherence_delta                          importance=2512.0000
+2026-07-30 22:20:13,768 - INFO -      3. coherence_alpha                          importance=2504.0000
+2026-07-30 22:20:13,769 - INFO -      4. coherence_theta                          importance=2487.0000
+2026-07-30 22:20:13,769 - INFO -      5. coherence_gamma                          importance=2462.0000
+2026-07-30 22:20:13,769 - INFO -      6. ch1_skewness                             importance=2186.0000
+2026-07-30 22:20:13,769 - INFO -      7. ch0_skewness                             importance=2140.0000
+2026-07-30 22:20:13,769 - INFO -      8. ch0_gamma_de                             importance=2101.0000
+2026-07-30 22:20:13,769 - INFO -      9. ch0_kurtosis                             importance=2040.0000
+2026-07-30 22:20:13,770 - INFO -     10. ch0_mean                                 importance=2028.0000
+2026-07-30 22:20:13,770 - INFO -     11. ch1_gamma_de                             importance=2005.0000
+2026-07-30 22:20:13,770 - INFO -     12. ch1_kurtosis                             importance=1953.0000
+2026-07-30 22:20:13,770 - INFO -     13. ch1_theta_de                             importance=1938.0000
+2026-07-30 22:20:13,770 - INFO -     14. ch1_mean                                 importance=1904.0000
+2026-07-30 22:20:13,770 - INFO -     15. ch0_alpha_de                             importance=1896.0000
+2026-07-30 22:20:13,770 - INFO -     16. ch0_theta_rel_power                      importance=1751.0000
+2026-07-30 22:20:13,771 - INFO -     17. ch1_alpha_de                             importance=1725.0000
+2026-07-30 22:20:13,771 - INFO -     18. ch0_sample_entropy                       importance=1716.0000
+2026-07-30 22:20:13,771 - INFO -     19. ch1_theta_rel_power                      importance=1691.0000
+2026-07-30 22:20:13,771 - INFO -     20. ch1_alpha_beta_ratio                     importance=1674.0000
+2026-07-30 22:20:13,771 - INFO - 
+  --- Stress XGBoost (SAM40) ---
+2026-07-30 22:20:14,932 - INFO -   Top 20 features:
+2026-07-30 22:20:14,932 - INFO -      1. ch0_rms                                  importance=0.0393
+2026-07-30 22:20:14,932 - INFO -      2. ch0_std                                  importance=0.0372
+2026-07-30 22:20:14,932 - INFO -      3. ch0_alpha_rel_power                      importance=0.0305
+2026-07-30 22:20:14,932 - INFO -      4. ch0_delta_rel_power                      importance=0.0226
+2026-07-30 22:20:14,933 - INFO -      5. ch0_delta_de                             importance=0.0196
+2026-07-30 22:20:14,933 - INFO -      6. ch1_delta_rel_power                      importance=0.0186
+2026-07-30 22:20:14,933 - INFO -      7. ch0_hjorth_complexity                    importance=0.0156
+2026-07-30 22:20:14,933 - INFO -      8. coherence_gamma                          importance=0.0156
+2026-07-30 22:20:14,933 - INFO -      9. ch1_rms                                  importance=0.0154
+2026-07-30 22:20:14,934 - INFO -     10. ch1_delta_de                             importance=0.0143
+2026-07-30 22:20:14,934 - INFO -     11. ch1_std                                  importance=0.0141
+2026-07-30 22:20:14,934 - INFO -     12. ch1_hjorth_mobility                      importance=0.0140
+2026-07-30 22:20:14,934 - INFO -     13. ch0_hjorth_mobility                      importance=0.0138
+2026-07-30 22:20:14,934 - INFO -     14. beta_ratio_lr                            importance=0.0134
+2026-07-30 22:20:14,934 - INFO -     15. coherence_beta                           importance=0.0133
+2026-07-30 22:20:14,934 - INFO -     16. ch1_beta_de                              importance=0.0132
+2026-07-30 22:20:14,935 - INFO -     17. ch0_theta_de                             importance=0.0130
+2026-07-30 22:20:14,935 - INFO -     18. ch1_ptp                                  importance=0.0129
+2026-07-30 22:20:14,935 - INFO -     19. ch0_theta_rel_power                      importance=0.0128
+2026-07-30 22:20:14,935 - INFO -     20. ch1_theta_rel_power                      importance=0.0128
+2026-07-30 22:20:14,935 - INFO - 
+  --- Fatigue XGBoost ---
+2026-07-30 22:20:14,951 - INFO -   Top 20 features:
+2026-07-30 22:20:14,951 - INFO -      1. ch0_gamma_de                             importance=0.0963
+2026-07-30 22:20:14,951 - INFO -      2. ch1_theta_de                             importance=0.0454
+2026-07-30 22:20:14,952 - INFO -      3. ch1_alpha_beta_ratio                     importance=0.0394
+2026-07-30 22:20:14,952 - INFO -      4. ch1_theta_power                          importance=0.0281
+2026-07-30 22:20:14,952 - INFO -      5. ch0_theta_alpha_ratio                    importance=0.0254
+2026-07-30 22:20:14,952 - INFO -      6. ch0_delta_rel_power                      importance=0.0250
+2026-07-30 22:20:14,952 - INFO -      7. ch0_gamma_power                          importance=0.0215
+2026-07-30 22:20:14,953 - INFO -      8. ch1_gamma_de                             importance=0.0215
+2026-07-30 22:20:14,953 - INFO -      9. ch0_alpha_rel_power                      importance=0.0199
+2026-07-30 22:20:14,953 - INFO -     10. ch1_theta_rel_power                      importance=0.0182
+2026-07-30 22:20:14,954 - INFO -     11. ch1_gamma_power                          importance=0.0179
+2026-07-30 22:20:14,954 - INFO -     12. ch0_std                                  importance=0.0176
+2026-07-30 22:20:14,954 - INFO -     13. ch1_alpha_de                             importance=0.0175
+2026-07-30 22:20:14,954 - INFO -     14. coherence_gamma                          importance=0.0149
+2026-07-30 22:20:14,955 - INFO -     15. ch0_theta_rel_power                      importance=0.0146
+2026-07-30 22:20:14,959 - INFO -     16. ch0_delta_de                             importance=0.0143
+2026-07-30 22:20:14,960 - INFO -     17. ch1_beta_de                              importance=0.0141
+2026-07-30 22:20:14,961 - INFO -     18. gamma_diff                               importance=0.0139
+2026-07-30 22:20:14,962 - INFO -     19. coherence_alpha                          importance=0.0128
+2026-07-30 22:20:14,962 - INFO -     20. coherence_theta                          importance=0.0122
+2026-07-30 22:20:14,962 - INFO - 
+
+======================================================================
+2026-07-30 22:20:14,963 - INFO - EXPERIMENT D: SUMMARY
+2026-07-30 22:20:14,967 - INFO - ======================================================================
+2026-07-30 22:20:14,971 - INFO - 
+  1. DOMAIN LEAKAGE: 99.5% (GroupKFold)
+2026-07-30 22:20:14,979 - INFO -      The unified 3-class accuracy is INFLATED by domain differences.
+2026-07-30 22:20:14,979 - INFO - 
+  2. CLASS WEIGHTING (SAM40 Stress LOSO):
+2026-07-30 22:20:14,979 - INFO -      XGBoost (no weight)            acc=0.7322  F1=0.5742
+2026-07-30 22:20:14,979 - INFO -      XGBoost (balanced)             acc=0.7451  F1=0.5520
+2026-07-30 22:20:14,979 - INFO -      LightGBM (balanced)            acc=0.6972  F1=0.5887
+2026-07-30 22:20:14,980 - INFO - 
+  3. CLASS WEIGHTING (Unified no-DEAP LOSO):
+2026-07-30 22:20:14,980 - INFO -      LightGBM (no weight)           acc=0.7694  F1=0.7677
+2026-07-30 22:20:14,981 - INFO -      LightGBM (balanced)            acc=0.7701  F1=0.7733
+2026-07-30 22:20:14,981 - INFO - 
+  Total time: 1752s (29.2 min)
+2026-07-30 22:20:14,984 - INFO -   Results saved to results/reports/exp_d_validity.json

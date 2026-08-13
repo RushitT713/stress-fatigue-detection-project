@@ -1,0 +1,388 @@
+{
+  "cross_dataset_evaluation": {
+    "Fatigue XGBoost (10F-tuned)": {
+      "accuracy": 0.6329719836688723,
+      "f1_macro": 0.6298531977559145,
+      "kappa": 0.3110562776067818,
+      "confusion_matrix": [
+        [
+          2574,
+          338
+        ],
+        [
+          2269,
+          1922
+        ]
+      ],
+      "per_subject_accuracy": {
+        "1": 0.5191441441441441,
+        "2": 0.6901041666666666,
+        "3": 0.6414473684210527,
+        "4": 0.6363636363636364,
+        "5": 0.575809199318569,
+        "6": 0.8514115898959881,
+        "7": 0.6743362831858407,
+        "8": 0.731610337972167,
+        "9": 0.41954022988505746,
+        "10": 0.5210727969348659,
+        "11": 0.6190476190476191,
+        "12": 0.8223443223443223
+      },
+      "mean_subject_accuracy": 0.6418526411816606,
+      "std_subject_accuracy": 0.11969130214269164
+    },
+    "Fatigue LightGBM (10F-tuned)": {
+      "accuracy": 0.6125580740532169,
+      "f1_macro": 0.6093968606367224,
+      "kappa": 0.27228741381812327,
+      "confusion_matrix": [
+        [
+          2495,
+          417
+        ],
+        [
+          2335,
+          1856
+        ]
+      ],
+      "per_subject_accuracy": {
+        "1": 0.5202702702702703,
+        "2": 0.6848958333333334,
+        "3": 0.53125,
+        "4": 0.6616161616161617,
+        "5": 0.15332197614991483,
+        "6": 0.9613670133729569,
+        "7": 0.672566371681416,
+        "8": 0.7833001988071571,
+        "9": 0.41954022988505746,
+        "10": 0.5478927203065134,
+        "11": 0.689795918367347,
+        "12": 0.815018315018315
+      },
+      "mean_subject_accuracy": 0.6200695840673702,
+      "std_subject_accuracy": 0.19912372289588354
+    },
+    "Fatigue XGBoost (GKF-tuned)": {
+      "accuracy": 0.5949598761086865,
+      "f1_macro": 0.5871978293118649,
+      "kappa": 0.2511779876937209,
+      "confusion_matrix": [
+        [
+          2600,
+          312
+        ],
+        [
+          2565,
+          1626
+        ]
+      ],
+      "per_subject_accuracy": {
+        "1": 0.5078828828828829,
+        "2": 0.6380208333333334,
+        "3": 0.6151315789473685,
+        "4": 0.6287878787878788,
+        "5": 0.43611584327086883,
+        "6": 0.7786032689450223,
+        "7": 0.695575221238938,
+        "8": 0.6699801192842942,
+        "9": 0.4482758620689655,
+        "10": 0.5287356321839081,
+        "11": 0.5238095238095238,
+        "12": 0.7765567765567766
+      },
+      "mean_subject_accuracy": 0.6039562851091468,
+      "std_subject_accuracy": 0.11130518109140061
+    },
+    "Fatigue LightGBM (GKF-tuned)": {
+      "accuracy": 0.5752498944108123,
+      "f1_macro": 0.5667656728786479,
+      "kappa": 0.21547432815834466,
+      "confusion_matrix": [
+        [
+          2540,
+          372
+        ],
+        [
+          2645,
+          1546
+        ]
+      ],
+      "per_subject_accuracy": {
+        "1": 0.5078828828828829,
+        "2": 0.6119791666666666,
+        "3": 0.5789473684210527,
+        "4": 0.6212121212121212,
+        "5": 0.12776831345826234,
+        "6": 0.8781575037147102,
+        "7": 0.6920353982300885,
+        "8": 0.7176938369781312,
+        "9": 0.4295977011494253,
+        "10": 0.5325670498084292,
+        "11": 0.5659863945578232,
+        "12": 0.7161172161172161
+      },
+      "mean_subject_accuracy": 0.5816620794330675,
+      "std_subject_accuracy": 0.17710822374328786
+    }
+  },
+  "fatigueset_stats": {
+    "total_windows": 7103,
+    "n_subjects": 12,
+    "alert_windows": 2912,
+    "fatigued_windows": 4191,
+    "subject_session_stats": [
+      {
+        "subject": 1,
+        "session": 1,
+        "pre_fatigue_score": 14.16666667,
+        "post_fatigue_score": 45.83333333,
+        "delta_score": 31.666666660000004
+      },
+      {
+        "subject": 1,
+        "session": 2,
+        "pre_fatigue_score": 33.47222222222223,
+        "post_fatigue_score": 34.02777777777778,
+        "delta_score": 0.55555555555555
+      },
+      {
+        "subject": 1,
+        "session": 3,
+        "pre_fatigue_score": 4.02777777777778,
+        "post_fatigue_score": 35.833333333333336,
+        "delta_score": 31.805555555555557
+      },
+      {
+        "subject": 2,
+        "session": 1,
+        "pre_fatigue_score": 0.972222222,
+        "post_fatigue_score": 48.47222222,
+        "delta_score": 47.499999998
+      },
+      {
+        "subject": 2,
+        "session": 3,
+        "pre_fatigue_score": 33.05555556,
+        "post_fatigue_score": 53.47222222,
+        "delta_score": 20.416666659999997
+      },
+      {
+        "subject": 3,
+        "session": 1,
+        "pre_fatigue_score": 24.30555556,
+        "post_fatigue_score": 36.80555556,
+        "delta_score": 12.500000000000004
+      },
+      {
+        "subject": 3,
+        "session": 2,
+        "pre_fatigue_score": 21.666666666666668,
+        "post_fatigue_score": 28.47222222222222,
+        "delta_score": 6.805555555555554
+      },
+      {
+        "subject": 3,
+        "session": 3,
+        "pre_fatigue_score": 15.694444444444445,
+        "post_fatigue_score": 19.583333333333336,
+        "delta_score": 3.888888888888891
+      },
+      {
+        "subject": 4,
+        "session": 2,
+        "pre_fatigue_score": 9.444444444,
+        "post_fatigue_score": 18.47222222,
+        "delta_score": 9.027777775999999
+      },
+      {
+        "subject": 4,
+        "session": 3,
+        "pre_fatigue_score": 35.0,
+        "post_fatigue_score": 59.44444444444444,
+        "delta_score": 24.444444444444443
+      },
+      {
+        "subject": 5,
+        "session": 1,
+        "pre_fatigue_score": 26.25,
+        "post_fatigue_score": 46.38888889,
+        "delta_score": 20.138888889999997
+      },
+      {
+        "subject": 5,
+        "session": 2,
+        "pre_fatigue_score": 18.88888888888889,
+        "post_fatigue_score": 25.694444444444443,
+        "delta_score": 6.805555555555554
+      },
+      {
+        "subject": 5,
+        "session": 3,
+        "pre_fatigue_score": 4.4444444444444455,
+        "post_fatigue_score": 18.88888888888889,
+        "delta_score": 14.444444444444443
+      },
+      {
+        "subject": 6,
+        "session": 1,
+        "pre_fatigue_score": 6.805555555555554,
+        "post_fatigue_score": 22.5,
+        "delta_score": 15.694444444444446
+      },
+      {
+        "subject": 6,
+        "session": 2,
+        "pre_fatigue_score": 1.1111111111111127,
+        "post_fatigue_score": 9.02777777777778,
+        "delta_score": 7.916666666666668
+      },
+      {
+        "subject": 6,
+        "session": 3,
+        "pre_fatigue_score": 6.25,
+        "post_fatigue_score": 16.666666666666668,
+        "delta_score": 10.416666666666668
+      },
+      {
+        "subject": 7,
+        "session": 1,
+        "pre_fatigue_score": 0.1388888888888884,
+        "post_fatigue_score": 0.0,
+        "delta_score": -0.1388888888888884
+      },
+      {
+        "subject": 7,
+        "session": 2,
+        "pre_fatigue_score": 0.0,
+        "post_fatigue_score": 0.0,
+        "delta_score": 0.0
+      },
+      {
+        "subject": 7,
+        "session": 3,
+        "pre_fatigue_score": 0.0,
+        "post_fatigue_score": 0.277777778,
+        "delta_score": 0.277777778
+      },
+      {
+        "subject": 8,
+        "session": 1,
+        "pre_fatigue_score": 12.083333333333336,
+        "post_fatigue_score": 62.22222222222222,
+        "delta_score": 50.138888888888886
+      },
+      {
+        "subject": 8,
+        "session": 2,
+        "pre_fatigue_score": 18.47222222222222,
+        "post_fatigue_score": 70.69444444444444,
+        "delta_score": 52.22222222222222
+      },
+      {
+        "subject": 8,
+        "session": 3,
+        "pre_fatigue_score": 17.08333333,
+        "post_fatigue_score": 35.13888889,
+        "delta_score": 18.05555556
+      },
+      {
+        "subject": 9,
+        "session": 1,
+        "pre_fatigue_score": 52.22222222222223,
+        "post_fatigue_score": 71.38888888888889,
+        "delta_score": 19.166666666666657
+      },
+      {
+        "subject": 9,
+        "session": 2,
+        "pre_fatigue_score": 20.694444444444443,
+        "post_fatigue_score": 74.44444444444444,
+        "delta_score": 53.75
+      },
+      {
+        "subject": 9,
+        "session": 3,
+        "pre_fatigue_score": 18.61111111111111,
+        "post_fatigue_score": 63.888888888888886,
+        "delta_score": 45.27777777777777
+      },
+      {
+        "subject": 10,
+        "session": 1,
+        "pre_fatigue_score": 4.861111111,
+        "post_fatigue_score": 32.08333333,
+        "delta_score": 27.222222219000002
+      },
+      {
+        "subject": 10,
+        "session": 2,
+        "pre_fatigue_score": 35.0,
+        "post_fatigue_score": 38.05555555555556,
+        "delta_score": 3.055555555555557
+      },
+      {
+        "subject": 10,
+        "session": 3,
+        "pre_fatigue_score": 34.583333333333336,
+        "post_fatigue_score": 19.166666666666664,
+        "delta_score": -15.416666666666671
+      },
+      {
+        "subject": 11,
+        "session": 1,
+        "pre_fatigue_score": 26.11111111,
+        "post_fatigue_score": 27.91666667,
+        "delta_score": 1.805555560000002
+      },
+      {
+        "subject": 11,
+        "session": 2,
+        "pre_fatigue_score": 10.694444444444445,
+        "post_fatigue_score": 21.944444444444443,
+        "delta_score": 11.249999999999998
+      },
+      {
+        "subject": 11,
+        "session": 3,
+        "pre_fatigue_score": 13.611111111111112,
+        "post_fatigue_score": 23.61111111111111,
+        "delta_score": 9.999999999999998
+      },
+      {
+        "subject": 12,
+        "session": 1,
+        "pre_fatigue_score": 67.77777778,
+        "post_fatigue_score": 74.30555556,
+        "delta_score": 6.527777780000008
+      },
+      {
+        "subject": 12,
+        "session": 2,
+        "pre_fatigue_score": 21.52777777777778,
+        "post_fatigue_score": 33.47222222222223,
+        "delta_score": 11.94444444444445
+      },
+      {
+        "subject": 12,
+        "session": 3,
+        "pre_fatigue_score": 37.638888888888886,
+        "post_fatigue_score": 32.5,
+        "delta_score": -5.138888888888886
+      }
+    ]
+  },
+  "within_dataset": {
+    "grouped_kfold_accuracy": 0.6832324369984514,
+    "grouped_kfold_f1": 0.6826776453209012,
+    "grouped_kfold_cm": [
+      [
+        2278,
+        634
+      ],
+      [
+        1616,
+        2575
+      ]
+    ]
+  }
+}

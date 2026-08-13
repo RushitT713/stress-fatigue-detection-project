@@ -1,0 +1,73 @@
+2026-08-05 16:02:08,219 - INFO - ======================================================================
+2026-08-05 16:02:08,221 - INFO - EXPERIMENT M: CROSS-DATASET EVALUATION OF EXP I LOSO WINNERS
+2026-08-05 16:02:08,222 - INFO - ======================================================================
+2026-08-05 16:02:08,553 - INFO - 
+SAM40 (TRAIN - Stress):  5,280 samples, 40 subj (Relaxed: 1320, Stressed: 3960)
+2026-08-05 16:02:08,554 - INFO - DEAP (TEST - Stress):    11,281 samples, 32 subj (Relaxed: 5220, Stressed: 6061)
+2026-08-05 16:02:08,554 - INFO - SEED-VIG (TRAIN - Fat):  34,362 samples, 21 subj (Alert: 22215, Fatigued: 12147)
+2026-08-05 16:02:08,554 - INFO - 
+Calibrating all datasets (30s = 14 windows)...
+2026-08-05 16:02:08,634 - INFO -   SAM40 after cal:   4,720 (from 5,280)
+2026-08-05 16:02:08,634 - INFO -   DEAP after cal:    10,833 (from 11,281)
+2026-08-05 16:02:08,634 - INFO -   SEED-VIG after cal: 34,068 (from 34,362)
+2026-08-05 16:02:08,635 - INFO - 
+
+============================================================
+2026-08-05 16:02:08,635 - INFO - MODEL 1: Stress LightGBM + Class Weight + 30s Cal
+2026-08-05 16:02:08,635 - INFO -   LOSO on SAM40: 74.00% | Now testing: SAM40 -> DEAP
+2026-08-05 16:02:08,636 - INFO - ============================================================
+2026-08-05 16:02:21,035 - INFO - 
+  --- Stress LightGBM+CW: SAM40 -> DEAP ---
+2026-08-05 16:02:21,035 - INFO -     Accuracy:      0.5154
+2026-08-05 16:02:21,036 - INFO -     F1 Macro:      0.4159
+2026-08-05 16:02:21,036 - INFO -     Balanced Acc:  0.4803
+2026-08-05 16:02:21,036 - INFO -     Kappa:         -0.0421
+2026-08-05 16:02:21,036 - INFO -     CM: [[556, 4342], [908, 5027]]
+2026-08-05 16:02:21,037 - INFO -     Relaxed Recall: 0.1135
+2026-08-05 16:02:21,037 - INFO -     Stressed Recall: 0.8470
+2026-08-05 16:02:21,037 - INFO -     Per-subject: mean=0.4938, std=0.2267
+2026-08-05 16:02:21,038 - INFO - 
+
+============================================================
+2026-08-05 16:02:21,038 - INFO - MODEL 2: Stress LightGBM + Undersample + 30s Cal
+2026-08-05 16:02:21,038 - INFO -   LOSO on SAM40: 69.72% | Now testing: SAM40 -> DEAP
+2026-08-05 16:02:21,038 - INFO - ============================================================
+2026-08-05 16:02:21,046 - INFO -   SAM40 after undersample: 2,640 (Relaxed: 1320, Stressed: 1320)
+2026-08-05 16:02:24,122 - INFO - 
+  --- Stress LightGBM+US: SAM40 -> DEAP ---
+2026-08-05 16:02:24,122 - INFO -     Accuracy:      0.5096
+2026-08-05 16:02:24,122 - INFO -     F1 Macro:      0.5063
+2026-08-05 16:02:24,122 - INFO -     Balanced Acc:  0.5064
+2026-08-05 16:02:24,123 - INFO -     Kappa:         0.0128
+2026-08-05 16:02:24,123 - INFO -     CM: [[2315, 2583], [2729, 3206]]
+2026-08-05 16:02:24,123 - INFO -     Relaxed Recall: 0.4726
+2026-08-05 16:02:24,123 - INFO -     Stressed Recall: 0.5402
+2026-08-05 16:02:24,124 - INFO -     Per-subject: mean=0.5038, std=0.1618
+2026-08-05 16:02:24,124 - INFO - 
+
+============================================================
+2026-08-05 16:02:24,124 - INFO - MODEL 3: Fatigue XGBoost + 30s Cal (Cross-Task)
+2026-08-05 16:02:24,125 - INFO -   LOSO on SEED-VIG: 81.44% | Now testing: SEED-VIG -> DEAP
+2026-08-05 16:02:24,125 - INFO -   DEAP has no fatigue labels. Using stress labels as proxy:
+2026-08-05 16:02:24,125 - INFO -   Relaxed(0) -> Alert-like(0), Stressed(1) -> Active/Not-Fatigued
+2026-08-05 16:02:24,125 - INFO - ============================================================
+2026-08-05 16:02:26,600 - INFO - 
+  Fatigue model predictions on DEAP:
+2026-08-05 16:02:26,601 - INFO -     Predicted Alert (0):    8260 (76.2%)
+2026-08-05 16:02:26,601 - INFO -     Predicted Fatigued (1): 2573 (23.8%)
+2026-08-05 16:02:26,601 - INFO -     DEAP Relaxed (4898): -> Alert: 3764 (76.8%), Fatigued: 1134 (23.2%)
+2026-08-05 16:02:26,602 - INFO -     DEAP Stressed (5935): -> Alert: 4496 (75.8%), Fatigued: 1439 (24.2%)
+2026-08-05 16:02:26,602 - INFO - 
+
+======================================================================
+2026-08-05 16:02:26,602 - INFO - GRAND COMPARISON: CROSS-DATASET (SAM40 -> DEAP)
+2026-08-05 16:02:26,603 - INFO - ======================================================================
+2026-08-05 16:02:26,615 - INFO - 
+  Model                                              Acc      F1       BalAcc   Rel.Rec    Str.Rec
+2026-08-05 16:02:26,616 - INFO -   ------------------------------------------------------------------------------------------
+2026-08-05 16:02:26,616 - INFO -   [Phase 4] XGB (10F-tuned, SAM40->DEAP)             0.5373   0.3533   0.5003   0.0042     0.9964
+2026-08-05 16:02:26,616 - INFO -   [Exp I] LightGBM+CW (74% LOSO, SAM40->DEAP)        0.5154   0.4159   0.4803   0.1135     0.8470
+2026-08-05 16:02:26,617 - INFO -   [Exp I] LightGBM+US (70% LOSO, SAM40->DEAP)        0.5096   0.5063   0.5064   0.4726     0.5402
+2026-08-05 16:02:26,617 - INFO - 
+  Total time: 18s (0.3 min)
+2026-08-05 16:02:26,619 - INFO -   Results saved to results/reports/exp_m_crossdataset.json

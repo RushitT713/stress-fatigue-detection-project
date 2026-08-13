@@ -1,0 +1,478 @@
+2026-08-01 01:30:58,116 - INFO - ======================================================================
+2026-08-01 01:30:58,117 - INFO - EXPERIMENT F: FATIGUESET CROSS-DATASET VALIDATION
+2026-08-01 01:30:58,117 - INFO - ======================================================================
+2026-08-01 01:30:58,117 - INFO - 
+Step 1: Loading and processing FatigueSet...
+2026-08-01 01:30:58,120 - INFO - 
+  Subject 01, Session 01...
+2026-08-01 01:30:58,444 - INFO -     EEG: (2, 369290), fs=234.0 Hz, duration=1578s
+2026-08-01 01:30:58,445 - INFO -     Mental fatigue scores: [14.16666667 11.25       45.83333333]
+2026-08-01 01:30:58,456 - INFO -     Baseline: 195s
+2026-08-01 01:30:58,496 - INFO -     -> 96 Alert windows
+2026-08-01 01:30:58,501 - INFO -     Fatigue period: 500s
+2026-08-01 01:30:58,548 - INFO -     -> 248 Fatigued windows
+2026-08-01 01:30:58,548 - INFO -     Fatigue score change: 14.2 -> 45.8 (delta=+31.7)
+2026-08-01 01:30:58,548 - INFO - 
+  Subject 01, Session 02...
+2026-08-01 01:30:58,769 - INFO -     EEG: (2, 316188), fs=235.9 Hz, duration=1341s
+2026-08-01 01:30:58,769 - INFO -     Mental fatigue scores: [33.47222222 48.33333333 34.02777778]
+2026-08-01 01:30:58,775 - INFO -     Baseline: 192s
+2026-08-01 01:30:58,811 - INFO -     -> 95 Alert windows
+2026-08-01 01:30:58,815 - INFO -     Fatigue period: 350s
+2026-08-01 01:30:58,833 - INFO -     -> 173 Fatigued windows
+2026-08-01 01:30:58,834 - INFO -     Fatigue score change: 33.5 -> 34.0 (delta=+0.6)
+2026-08-01 01:30:58,835 - INFO - 
+  Subject 01, Session 03...
+2026-08-01 01:30:59,079 - INFO -     EEG: (2, 324828), fs=245.4 Hz, duration=1324s
+2026-08-01 01:30:59,080 - INFO -     Mental fatigue scores: [ 4.02777778 37.5        35.83333333]
+2026-08-01 01:30:59,085 - INFO -     Baseline: 186s
+2026-08-01 01:30:59,115 - INFO -     -> 92 Alert windows
+2026-08-01 01:30:59,121 - INFO -     Fatigue period: 372s
+2026-08-01 01:30:59,167 - INFO -     -> 184 Fatigued windows
+2026-08-01 01:30:59,167 - INFO -     Fatigue score change: 4.0 -> 35.8 (delta=+31.8)
+2026-08-01 01:30:59,170 - INFO - 
+  Subject 02, Session 01...
+2026-08-01 01:30:59,424 - INFO -     EEG: (2, 292097), fs=224.7 Hz, duration=1300s
+2026-08-01 01:30:59,425 - INFO -     Mental fatigue scores: [ 0.97222222  1.52777778 48.47222222]
+2026-08-01 01:30:59,430 - INFO -     Baseline: 81s
+2026-08-01 01:30:59,437 - INFO -     -> 39 Alert windows
+2026-08-01 01:30:59,443 - INFO -     Fatigue period: 325s
+2026-08-01 01:30:59,493 - INFO -     -> 161 Fatigued windows
+2026-08-01 01:30:59,494 - INFO -     Fatigue score change: 1.0 -> 48.5 (delta=+47.5)
+2026-08-01 01:30:59,494 - INFO - 
+  Subject 02, Session 02...
+2026-08-01 01:30:59,702 - ERROR -     ERROR: could not convert string to float: '810.69599.010986328125'
+2026-08-01 01:30:59,706 - INFO - 
+  Subject 02, Session 03...
+2026-08-01 01:30:59,962 - INFO -     EEG: (2, 331250), fs=250.4 Hz, duration=1323s
+2026-08-01 01:30:59,963 - INFO -     Mental fatigue scores: [33.05555556 36.80555556 53.47222222]
+2026-08-01 01:30:59,966 - INFO -     Baseline: 180s
+2026-08-01 01:30:59,992 - INFO -     -> 88 Alert windows
+2026-08-01 01:30:59,995 - INFO -     Fatigue period: 194s
+2026-08-01 01:31:00,016 - INFO -     -> 96 Fatigued windows
+2026-08-01 01:31:00,016 - INFO -     Fatigue score change: 33.1 -> 53.5 (delta=+20.4)
+2026-08-01 01:31:00,017 - INFO - 
+  Subject 03, Session 01...
+2026-08-01 01:31:00,265 - INFO -     EEG: (2, 303058), fs=251.3 Hz, duration=1206s
+2026-08-01 01:31:00,266 - INFO -     Mental fatigue scores: [24.30555556 38.33333333 36.80555556]
+2026-08-01 01:31:00,271 - INFO -     Baseline: 180s
+2026-08-01 01:31:00,288 - INFO -     -> 89 Alert windows
+2026-08-01 01:31:00,296 - INFO -     Fatigue period: 260s
+2026-08-01 01:31:00,322 - INFO -     -> 128 Fatigued windows
+2026-08-01 01:31:00,322 - INFO -     Fatigue score change: 24.3 -> 36.8 (delta=+12.5)
+2026-08-01 01:31:00,322 - INFO - 
+  Subject 03, Session 02...
+2026-08-01 01:31:00,663 - INFO -     EEG: (2, 265891), fs=234.4 Hz, duration=1135s
+2026-08-01 01:31:00,665 - INFO -     Mental fatigue scores: [21.66666667 28.61111111 28.47222222]
+2026-08-01 01:31:00,675 - INFO -     Baseline: 194s
+2026-08-01 01:31:00,718 - INFO -     -> 96 Alert windows
+2026-08-01 01:31:00,721 - INFO -     Fatigue period: 226s
+2026-08-01 01:31:00,744 - INFO -     -> 111 Fatigued windows
+2026-08-01 01:31:00,744 - INFO -     Fatigue score change: 21.7 -> 28.5 (delta=+6.8)
+2026-08-01 01:31:00,745 - INFO - 
+  Subject 03, Session 03...
+2026-08-01 01:31:01,100 - INFO -     EEG: (2, 272418), fs=251.0 Hz, duration=1085s
+2026-08-01 01:31:01,100 - INFO -     Mental fatigue scores: [15.69444444 30.41666667 19.58333333]
+2026-08-01 01:31:01,105 - INFO -     Baseline: 180s
+2026-08-01 01:31:01,140 - INFO -     -> 89 Alert windows
+2026-08-01 01:31:01,144 - INFO -     Fatigue period: 192s
+2026-08-01 01:31:01,159 - INFO -     -> 95 Fatigued windows
+2026-08-01 01:31:01,160 - INFO -     Fatigue score change: 15.7 -> 19.6 (delta=+3.9)
+2026-08-01 01:31:01,160 - INFO - 
+  Subject 04, Session 01...
+2026-08-01 01:31:01,182 - ERROR -     ERROR: index -1 is out of bounds for axis 0 with size 0
+2026-08-01 01:31:01,184 - INFO - 
+  Subject 04, Session 02...
+2026-08-01 01:31:01,478 - INFO -     EEG: (2, 307263), fs=211.6 Hz, duration=1452s
+2026-08-01 01:31:01,478 - INFO -     Mental fatigue scores: [ 9.44444444  8.61111111 18.47222222]
+2026-08-01 01:31:01,480 - INFO -     Baseline: 111s
+2026-08-01 01:31:01,491 - INFO -     -> 54 Alert windows
+2026-08-01 01:31:01,493 - INFO -     Fatigue period: 291s
+2026-08-01 01:31:01,544 - INFO -     -> 144 Fatigued windows
+2026-08-01 01:31:01,545 - INFO -     Fatigue score change: 9.4 -> 18.5 (delta=+9.0)
+2026-08-01 01:31:01,545 - INFO - 
+  Subject 04, Session 03...
+2026-08-01 01:31:01,791 - INFO -     EEG: (2, 264837), fs=245.3 Hz, duration=1079s
+2026-08-01 01:31:01,792 - INFO -     Mental fatigue scores: [35.         35.55555556 59.44444444]
+2026-08-01 01:31:01,796 - INFO -     Baseline: 187s
+2026-08-01 01:31:01,834 - INFO -     -> 92 Alert windows
+2026-08-01 01:31:01,837 - INFO -     Fatigue period: 214s
+2026-08-01 01:31:01,874 - INFO -     -> 106 Fatigued windows
+2026-08-01 01:31:01,874 - INFO -     Fatigue score change: 35.0 -> 59.4 (delta=+24.4)
+2026-08-01 01:31:01,874 - INFO - 
+  Subject 05, Session 01...
+2026-08-01 01:31:02,230 - INFO -     EEG: (2, 406754), fs=236.8 Hz, duration=1718s
+2026-08-01 01:31:02,231 - INFO -     Mental fatigue scores: [26.25       19.44444444 46.38888889]
+2026-08-01 01:31:02,236 - INFO -     Baseline: 109s
+2026-08-01 01:31:02,258 - INFO -     -> 53 Alert windows
+2026-08-01 01:31:02,265 - INFO -     Fatigue period: 272s
+2026-08-01 01:31:02,309 - INFO -     -> 134 Fatigued windows
+2026-08-01 01:31:02,309 - INFO -     Fatigue score change: 26.2 -> 46.4 (delta=+20.1)
+2026-08-01 01:31:02,310 - INFO - 
+  Subject 05, Session 02...
+2026-08-01 01:31:02,585 - INFO -     EEG: (2, 271954), fs=239.9 Hz, duration=1134s
+2026-08-01 01:31:02,586 - INFO -     Mental fatigue scores: [18.88888889 24.58333333 25.69444444]
+2026-08-01 01:31:02,590 - INFO -     Baseline: 190s
+2026-08-01 01:31:02,624 - INFO -     -> 93 Alert windows
+2026-08-01 01:31:02,627 - INFO -     Fatigue period: 200s
+2026-08-01 01:31:02,642 - INFO -     -> 99 Fatigued windows
+2026-08-01 01:31:02,642 - INFO -     Fatigue score change: 18.9 -> 25.7 (delta=+6.8)
+2026-08-01 01:31:02,645 - INFO - 
+  Subject 05, Session 03...
+2026-08-01 01:31:02,931 - INFO -     EEG: (2, 248491), fs=236.9 Hz, duration=1049s
+2026-08-01 01:31:02,932 - INFO -     Mental fatigue scores: [ 4.44444444  6.11111111 18.88888889]
+2026-08-01 01:31:02,936 - INFO -     Baseline: 194s
+2026-08-01 01:31:02,984 - INFO -     -> 95 Alert windows
+2026-08-01 01:31:02,989 - INFO -     Fatigue period: 229s
+2026-08-01 01:31:03,012 - INFO -     -> 113 Fatigued windows
+2026-08-01 01:31:03,013 - INFO -     Fatigue score change: 4.4 -> 18.9 (delta=+14.4)
+2026-08-01 01:31:03,013 - INFO - 
+  Subject 06, Session 01...
+2026-08-01 01:31:03,222 - INFO -     EEG: (2, 246551), fs=185.3 Hz, duration=1330s
+2026-08-01 01:31:03,223 - INFO -     Mental fatigue scores: [ 6.80555556  2.36111111 22.5       ]
+2026-08-01 01:31:03,226 - INFO -     Baseline: 208s
+2026-08-01 01:31:03,266 - INFO -     -> 102 Alert windows
+2026-08-01 01:31:03,270 - INFO -     Fatigue period: 326s
+2026-08-01 01:31:03,292 - INFO -     -> 161 Fatigued windows
+2026-08-01 01:31:03,292 - INFO -     Fatigue score change: 6.8 -> 22.5 (delta=+15.7)
+2026-08-01 01:31:03,292 - INFO - 
+  Subject 06, Session 02...
+2026-08-01 01:31:03,606 - INFO -     EEG: (2, 281632), fs=255.1 Hz, duration=1104s
+2026-08-01 01:31:03,607 - INFO -     Mental fatigue scores: [1.11111111 0.27777778 9.02777778]
+2026-08-01 01:31:03,612 - INFO -     Baseline: 180s
+2026-08-01 01:31:03,659 - INFO -     -> 88 Alert windows
+2026-08-01 01:31:03,664 - INFO -     Fatigue period: 254s
+2026-08-01 01:31:03,698 - INFO -     -> 125 Fatigued windows
+2026-08-01 01:31:03,699 - INFO -     Fatigue score change: 1.1 -> 9.0 (delta=+7.9)
+2026-08-01 01:31:03,699 - INFO - 
+  Subject 06, Session 03...
+2026-08-01 01:31:03,964 - INFO -     EEG: (2, 269199), fs=249.9 Hz, duration=1077s
+2026-08-01 01:31:03,965 - INFO -     Mental fatigue scores: [ 6.25        6.94444444 16.66666667]
+2026-08-01 01:31:03,968 - INFO -     Baseline: 181s
+2026-08-01 01:31:03,993 - INFO -     -> 89 Alert windows
+2026-08-01 01:31:04,000 - INFO -     Fatigue period: 220s
+2026-08-01 01:31:04,018 - INFO -     -> 108 Fatigued windows
+2026-08-01 01:31:04,019 - INFO -     Fatigue score change: 6.2 -> 16.7 (delta=+10.4)
+2026-08-01 01:31:04,019 - INFO - 
+  Subject 07, Session 01...
+2026-08-01 01:31:04,226 - INFO -     EEG: (2, 237654), fs=185.5 Hz, duration=1281s
+2026-08-01 01:31:04,226 - INFO -     Mental fatigue scores: [0.13888889 0.27777778 0.        ]
+2026-08-01 01:31:04,228 - INFO -     Baseline: 221s
+2026-08-01 01:31:04,245 - INFO -     -> 109 Alert windows
+2026-08-01 01:31:04,248 - INFO -     Fatigue period: 30s
+2026-08-01 01:31:04,251 - INFO -     -> 14 Fatigued windows
+2026-08-01 01:31:04,251 - INFO -     Fatigue score change: 0.1 -> 0.0 (delta=-0.1)
+2026-08-01 01:31:04,252 - INFO - 
+  Subject 07, Session 02...
+2026-08-01 01:31:04,576 - INFO -     EEG: (2, 284231), fs=230.2 Hz, duration=1235s
+2026-08-01 01:31:04,577 - INFO -     Mental fatigue scores: [0.         0.41666667 0.        ]
+2026-08-01 01:31:04,581 - INFO -     Baseline: 172s
+2026-08-01 01:31:04,609 - INFO -     -> 85 Alert windows
+2026-08-01 01:31:04,615 - INFO -     Fatigue period: 303s
+2026-08-01 01:31:04,647 - INFO -     -> 150 Fatigued windows
+2026-08-01 01:31:04,648 - INFO -     Fatigue score change: 0.0 -> 0.0 (delta=+0.0)
+2026-08-01 01:31:04,648 - INFO - 
+  Subject 07, Session 03...
+2026-08-01 01:31:04,958 - INFO -     EEG: (2, 353158), fs=252.3 Hz, duration=1400s
+2026-08-01 01:31:04,959 - INFO -     Mental fatigue scores: [0.         0.13888889 0.27777778]
+2026-08-01 01:31:04,960 - INFO -     Baseline: 180s
+2026-08-01 01:31:04,994 - INFO -     -> 89 Alert windows
+2026-08-01 01:31:04,995 - INFO -     Fatigue period: 238s
+2026-08-01 01:31:05,024 - INFO -     -> 118 Fatigued windows
+2026-08-01 01:31:05,025 - INFO -     Fatigue score change: 0.0 -> 0.3 (delta=+0.3)
+2026-08-01 01:31:05,025 - INFO - 
+  Subject 08, Session 01...
+2026-08-01 01:31:05,246 - INFO -     EEG: (2, 239569), fs=214.5 Hz, duration=1117s
+2026-08-01 01:31:05,247 - INFO -     Mental fatigue scores: [12.08333333 19.58333333 62.22222222]
+2026-08-01 01:31:05,251 - INFO -     Baseline: 212s
+2026-08-01 01:31:05,287 - INFO -     -> 105 Alert windows
+2026-08-01 01:31:05,293 - INFO -     Fatigue period: 134s
+2026-08-01 01:31:05,306 - INFO -     -> 66 Fatigued windows
+2026-08-01 01:31:05,306 - INFO -     Fatigue score change: 12.1 -> 62.2 (delta=+50.1)
+2026-08-01 01:31:05,307 - INFO - 
+  Subject 08, Session 02...
+2026-08-01 01:31:05,534 - INFO -     EEG: (2, 253381), fs=253.9 Hz, duration=998s
+2026-08-01 01:31:05,534 - INFO -     Mental fatigue scores: [18.47222222 57.91666667 70.69444444]
+2026-08-01 01:31:05,536 - INFO -     Baseline: 180s
+2026-08-01 01:31:05,550 - INFO -     -> 88 Alert windows
+2026-08-01 01:31:05,553 - INFO -     Fatigue period: 156s
+2026-08-01 01:31:05,568 - INFO -     -> 77 Fatigued windows
+2026-08-01 01:31:05,569 - INFO -     Fatigue score change: 18.5 -> 70.7 (delta=+52.2)
+2026-08-01 01:31:05,569 - INFO - 
+  Subject 08, Session 03...
+2026-08-01 01:31:05,827 - INFO -     EEG: (2, 299260), fs=242.3 Hz, duration=1235s
+2026-08-01 01:31:05,828 - INFO -     Mental fatigue scores: [17.08333333 27.5        35.13888889]
+2026-08-01 01:31:05,830 - INFO -     Baseline: 189s
+2026-08-01 01:31:05,852 - INFO -     -> 93 Alert windows
+2026-08-01 01:31:05,855 - INFO -     Fatigue period: 151s
+2026-08-01 01:31:05,872 - INFO -     -> 74 Fatigued windows
+2026-08-01 01:31:05,873 - INFO -     Fatigue score change: 17.1 -> 35.1 (delta=+18.1)
+2026-08-01 01:31:05,874 - INFO - 
+  Subject 09, Session 01...
+2026-08-01 01:31:06,174 - INFO -     EEG: (2, 393304), fs=251.7 Hz, duration=1562s
+2026-08-01 01:31:06,174 - INFO -     Mental fatigue scores: [52.22222222 57.08333333 71.38888889]
+2026-08-01 01:31:06,177 - INFO -     Baseline: 180s
+2026-08-01 01:31:06,185 - INFO -     -> 89 Alert windows
+2026-08-01 01:31:06,188 - INFO -     Fatigue period: 342s
+2026-08-01 01:31:06,220 - INFO -     -> 170 Fatigued windows
+2026-08-01 01:31:06,220 - INFO -     Fatigue score change: 52.2 -> 71.4 (delta=+19.2)
+2026-08-01 01:31:06,220 - INFO - 
+  Subject 09, Session 02...
+2026-08-01 01:31:06,404 - INFO -     EEG: (2, 212648), fs=205.0 Hz, duration=1037s
+2026-08-01 01:31:06,404 - INFO -     Mental fatigue scores: [20.69444444 47.08333333 74.44444444]
+2026-08-01 01:31:06,406 - INFO -     Baseline: 220s
+2026-08-01 01:31:06,417 - INFO -     -> 109 Alert windows
+2026-08-01 01:31:06,421 - INFO -     Fatigue period: 237s
+2026-08-01 01:31:06,433 - INFO -     -> 117 Fatigued windows
+2026-08-01 01:31:06,433 - INFO -     Fatigue score change: 20.7 -> 74.4 (delta=+53.8)
+2026-08-01 01:31:06,433 - INFO - 
+  Subject 09, Session 03...
+2026-08-01 01:31:06,647 - INFO -     EEG: (2, 286474), fs=251.1 Hz, duration=1141s
+2026-08-01 01:31:06,647 - INFO -     Mental fatigue scores: [18.61111111 35.83333333 63.88888889]
+2026-08-01 01:31:06,650 - INFO -     Baseline: 180s
+2026-08-01 01:31:06,657 - INFO -     -> 89 Alert windows
+2026-08-01 01:31:06,659 - INFO -     Fatigue period: 248s
+2026-08-01 01:31:06,681 - INFO -     -> 122 Fatigued windows
+2026-08-01 01:31:06,682 - INFO -     Fatigue score change: 18.6 -> 63.9 (delta=+45.3)
+2026-08-01 01:31:06,682 - INFO - 
+  Subject 10, Session 01...
+2026-08-01 01:31:06,953 - INFO -     EEG: (2, 391036), fs=239.0 Hz, duration=1636s
+2026-08-01 01:31:06,954 - INFO -     Mental fatigue scores: [ 4.86111111 17.63888889 32.08333333]
+2026-08-01 01:31:06,955 - INFO -     Baseline: 136s
+2026-08-01 01:31:06,959 - INFO -     -> 66 Alert windows
+2026-08-01 01:31:06,960 - INFO -     Fatigue period: 272s
+2026-08-01 01:31:06,984 - INFO -     -> 134 Fatigued windows
+2026-08-01 01:31:06,985 - INFO -     Fatigue score change: 4.9 -> 32.1 (delta=+27.2)
+2026-08-01 01:31:06,985 - INFO - 
+  Subject 10, Session 02...
+2026-08-01 01:31:07,264 - INFO -     EEG: (2, 292375), fs=252.6 Hz, duration=1158s
+2026-08-01 01:31:07,265 - INFO -     Mental fatigue scores: [35.         38.33333333 38.05555556]
+2026-08-01 01:31:07,269 - INFO -     Baseline: 180s
+2026-08-01 01:31:07,296 - INFO -     -> 88 Alert windows
+2026-08-01 01:31:07,301 - INFO -     Fatigue period: 204s
+2026-08-01 01:31:07,323 - INFO -     -> 101 Fatigued windows
+2026-08-01 01:31:07,323 - INFO -     Fatigue score change: 35.0 -> 38.1 (delta=+3.1)
+2026-08-01 01:31:07,324 - INFO - 
+  Subject 10, Session 03...
+2026-08-01 01:31:07,539 - INFO -     EEG: (2, 232411), fs=222.2 Hz, duration=1046s
+2026-08-01 01:31:07,540 - INFO -     Mental fatigue scores: [34.58333333 30.41666667 19.16666667]
+2026-08-01 01:31:07,543 - INFO -     Baseline: 203s
+2026-08-01 01:31:07,572 - INFO -     -> 100 Alert windows
+2026-08-01 01:31:07,575 - INFO -     Fatigue period: 70s
+2026-08-01 01:31:07,581 - INFO -     -> 33 Fatigued windows
+2026-08-01 01:31:07,581 - INFO -     Fatigue score change: 34.6 -> 19.2 (delta=-15.4)
+2026-08-01 01:31:07,582 - INFO - 
+  Subject 11, Session 01...
+2026-08-01 01:31:07,980 - INFO -     EEG: (2, 393064), fs=252.5 Hz, duration=1557s
+2026-08-01 01:31:07,981 - INFO -     Mental fatigue scores: [26.11111111 19.30555556 27.91666667]
+2026-08-01 01:31:07,983 - INFO -     Baseline: 175s
+2026-08-01 01:31:08,006 - INFO -     -> 86 Alert windows
+2026-08-01 01:31:08,007 - INFO -     Fatigue period: 349s
+2026-08-01 01:31:08,047 - INFO -     -> 173 Fatigued windows
+2026-08-01 01:31:08,047 - INFO -     Fatigue score change: 26.1 -> 27.9 (delta=+1.8)
+2026-08-01 01:31:08,048 - INFO - 
+  Subject 11, Session 02...
+2026-08-01 01:31:08,348 - INFO -     EEG: (2, 322973), fs=253.2 Hz, duration=1276s
+2026-08-01 01:31:08,349 - INFO -     Mental fatigue scores: [10.69444444 14.02777778 21.94444444]
+2026-08-01 01:31:08,354 - INFO -     Baseline: 180s
+2026-08-01 01:31:08,384 - INFO -     -> 88 Alert windows
+2026-08-01 01:31:08,387 - INFO -     Fatigue period: 333s
+2026-08-01 01:31:08,426 - INFO -     -> 165 Fatigued windows
+2026-08-01 01:31:08,426 - INFO -     Fatigue score change: 10.7 -> 21.9 (delta=+11.2)
+2026-08-01 01:31:08,426 - INFO - 
+  Subject 11, Session 03...
+2026-08-01 01:31:08,751 - INFO -     EEG: (2, 286259), fs=252.6 Hz, duration=1133s
+2026-08-01 01:31:08,752 - INFO -     Mental fatigue scores: [13.61111111 22.22222222 23.61111111]
+2026-08-01 01:31:08,757 - INFO -     Baseline: 179s
+2026-08-01 01:31:08,775 - INFO -     -> 88 Alert windows
+2026-08-01 01:31:08,781 - INFO -     Fatigue period: 272s
+2026-08-01 01:31:08,800 - INFO -     -> 135 Fatigued windows
+2026-08-01 01:31:08,800 - INFO -     Fatigue score change: 13.6 -> 23.6 (delta=+10.0)
+2026-08-01 01:31:08,801 - INFO - 
+  Subject 12, Session 01...
+2026-08-01 01:31:09,089 - INFO -     EEG: (2, 267626), fs=179.2 Hz, duration=1493s
+2026-08-01 01:31:09,090 - INFO -     Mental fatigue scores: [67.77777778 62.5        74.30555556]
+2026-08-01 01:31:09,091 - INFO -     Baseline: 70s
+2026-08-01 01:31:09,098 - INFO -     -> 33 Alert windows
+2026-08-01 01:31:09,101 - INFO -     Fatigue period: 347s
+2026-08-01 01:31:09,132 - INFO -     -> 172 Fatigued windows
+2026-08-01 01:31:09,133 - INFO -     Fatigue score change: 67.8 -> 74.3 (delta=+6.5)
+2026-08-01 01:31:09,134 - INFO - 
+  Subject 12, Session 02...
+2026-08-01 01:31:09,424 - INFO -     EEG: (2, 270643), fs=245.3 Hz, duration=1103s
+2026-08-01 01:31:09,424 - INFO -     Mental fatigue scores: [21.52777778 30.97222222 33.47222222]
+2026-08-01 01:31:09,429 - INFO -     Baseline: 149s
+2026-08-01 01:31:09,448 - INFO -     -> 73 Alert windows
+2026-08-01 01:31:09,453 - INFO -     Fatigue period: 203s
+2026-08-01 01:31:09,474 - INFO -     -> 100 Fatigued windows
+2026-08-01 01:31:09,474 - INFO -     Fatigue score change: 21.5 -> 33.5 (delta=+11.9)
+2026-08-01 01:31:09,475 - INFO - 
+  Subject 12, Session 03...
+2026-08-01 01:31:09,755 - INFO -     EEG: (2, 257807), fs=240.9 Hz, duration=1070s
+2026-08-01 01:31:09,756 - INFO -     Mental fatigue scores: [37.63888889 36.80555556 32.5       ]
+2026-08-01 01:31:09,761 - INFO -     Baseline: 171s
+2026-08-01 01:31:09,792 - INFO -     -> 84 Alert windows
+2026-08-01 01:31:09,798 - INFO -     Fatigue period: 172s
+2026-08-01 01:31:09,823 - INFO -     -> 84 Fatigued windows
+2026-08-01 01:31:09,823 - INFO -     Fatigue score change: 37.6 -> 32.5 (delta=-5.1)
+2026-08-01 01:31:09,842 - INFO - 
+  TOTAL: 7103 windows, 12 subjects
+2026-08-01 01:31:09,843 - INFO -     Alert: 2912 (41.0%)
+2026-08-01 01:31:09,843 - INFO -     Fatigued: 4191 (59.0%)
+2026-08-01 01:31:09,843 - INFO - 
+
+Step 2: Extracting 84 features from 7103 windows...
+2026-08-01 01:31:09,868 - INFO - Extracting 84 features from 7103 windows...
+2026-08-01 01:31:24,218 - INFO -   Progress: 710/7103 windows (10%)
+2026-08-01 01:31:38,880 - INFO -   Progress: 1420/7103 windows (20%)
+2026-08-01 01:31:53,476 - INFO -   Progress: 2130/7103 windows (30%)
+2026-08-01 01:32:08,422 - INFO -   Progress: 2840/7103 windows (40%)
+2026-08-01 01:32:23,567 - INFO -   Progress: 3550/7103 windows (50%)
+2026-08-01 01:32:38,033 - INFO -   Progress: 4260/7103 windows (60%)
+2026-08-01 01:32:52,293 - INFO -   Progress: 4970/7103 windows (70%)
+2026-08-01 01:33:06,351 - INFO -   Progress: 5680/7103 windows (80%)
+2026-08-01 01:33:20,910 - INFO -   Progress: 6390/7103 windows (90%)
+2026-08-01 01:33:34,945 - INFO -   Progress: 7100/7103 windows (100%)
+2026-08-01 01:33:35,009 - INFO -   Done! Feature matrix shape: (7103, 84)
+2026-08-01 01:33:35,016 - INFO -   Feature matrix: (7103, 84), Time: 145s
+2026-08-01 01:33:35,021 - INFO -   Saved to data/features/fatigueset_*.npy
+2026-08-01 01:33:35,021 - INFO - 
+
+Step 3: Evaluating trained fatigue models on FatigueSet...
+2026-08-01 01:33:35,022 - INFO - 
+  --- Fatigue XGBoost (10F-tuned) ---
+2026-08-01 01:33:37,005 - INFO -     Accuracy: 0.6330
+2026-08-01 01:33:37,005 - INFO -     F1 (macro): 0.6299
+2026-08-01 01:33:37,005 - INFO -     Kappa: 0.3111
+2026-08-01 01:33:37,005 - INFO -     CM: [[2574, 338], [2269, 1922]]
+2026-08-01 01:33:37,010 - INFO -                   precision    recall  f1-score   support
+
+       Alert       0.53      0.88      0.66      2912
+    Fatigued       0.85      0.46      0.60      4191
+
+    accuracy                           0.63      7103
+   macro avg       0.69      0.67      0.63      7103
+weighted avg       0.72      0.63      0.62      7103
+
+2026-08-01 01:33:37,011 - INFO -     Subject 01: 0.5191 (888 samples)
+2026-08-01 01:33:37,011 - INFO -     Subject 02: 0.6901 (384 samples)
+2026-08-01 01:33:37,012 - INFO -     Subject 03: 0.6414 (608 samples)
+2026-08-01 01:33:37,012 - INFO -     Subject 04: 0.6364 (396 samples)
+2026-08-01 01:33:37,013 - INFO -     Subject 05: 0.5758 (587 samples)
+2026-08-01 01:33:37,013 - INFO -     Subject 06: 0.8514 (673 samples)
+2026-08-01 01:33:37,014 - INFO -     Subject 07: 0.6743 (565 samples)
+2026-08-01 01:33:37,014 - INFO -     Subject 08: 0.7316 (503 samples)
+2026-08-01 01:33:37,015 - INFO -     Subject 09: 0.4195 (696 samples)
+2026-08-01 01:33:37,015 - INFO -     Subject 10: 0.5211 (522 samples)
+2026-08-01 01:33:37,016 - INFO -     Subject 11: 0.6190 (735 samples)
+2026-08-01 01:33:37,016 - INFO -     Subject 12: 0.8223 (546 samples)
+2026-08-01 01:33:37,020 - INFO - 
+  --- Fatigue LightGBM (10F-tuned) ---
+2026-08-01 01:33:37,558 - INFO -     Accuracy: 0.6126
+2026-08-01 01:33:37,558 - INFO -     F1 (macro): 0.6094
+2026-08-01 01:33:37,559 - INFO -     Kappa: 0.2723
+2026-08-01 01:33:37,559 - INFO -     CM: [[2495, 417], [2335, 1856]]
+2026-08-01 01:33:37,564 - INFO -                   precision    recall  f1-score   support
+
+       Alert       0.52      0.86      0.64      2912
+    Fatigued       0.82      0.44      0.57      4191
+
+    accuracy                           0.61      7103
+   macro avg       0.67      0.65      0.61      7103
+weighted avg       0.69      0.61      0.60      7103
+
+2026-08-01 01:33:37,564 - INFO -     Subject 01: 0.5203 (888 samples)
+2026-08-01 01:33:37,565 - INFO -     Subject 02: 0.6849 (384 samples)
+2026-08-01 01:33:37,566 - INFO -     Subject 03: 0.5312 (608 samples)
+2026-08-01 01:33:37,566 - INFO -     Subject 04: 0.6616 (396 samples)
+2026-08-01 01:33:37,567 - INFO -     Subject 05: 0.1533 (587 samples)
+2026-08-01 01:33:37,567 - INFO -     Subject 06: 0.9614 (673 samples)
+2026-08-01 01:33:37,568 - INFO -     Subject 07: 0.6726 (565 samples)
+2026-08-01 01:33:37,568 - INFO -     Subject 08: 0.7833 (503 samples)
+2026-08-01 01:33:37,568 - INFO -     Subject 09: 0.4195 (696 samples)
+2026-08-01 01:33:37,569 - INFO -     Subject 10: 0.5479 (522 samples)
+2026-08-01 01:33:37,569 - INFO -     Subject 11: 0.6898 (735 samples)
+2026-08-01 01:33:37,570 - INFO -     Subject 12: 0.8150 (546 samples)
+2026-08-01 01:33:37,573 - INFO - 
+  --- Fatigue XGBoost (GKF-tuned) ---
+2026-08-01 01:33:37,606 - INFO -     Accuracy: 0.5950
+2026-08-01 01:33:37,606 - INFO -     F1 (macro): 0.5872
+2026-08-01 01:33:37,607 - INFO -     Kappa: 0.2512
+2026-08-01 01:33:37,607 - INFO -     CM: [[2600, 312], [2565, 1626]]
+2026-08-01 01:33:37,612 - INFO -                   precision    recall  f1-score   support
+
+       Alert       0.50      0.89      0.64      2912
+    Fatigued       0.84      0.39      0.53      4191
+
+    accuracy                           0.59      7103
+   macro avg       0.67      0.64      0.59      7103
+weighted avg       0.70      0.59      0.58      7103
+
+2026-08-01 01:33:37,613 - INFO -     Subject 01: 0.5079 (888 samples)
+2026-08-01 01:33:37,614 - INFO -     Subject 02: 0.6380 (384 samples)
+2026-08-01 01:33:37,614 - INFO -     Subject 03: 0.6151 (608 samples)
+2026-08-01 01:33:37,615 - INFO -     Subject 04: 0.6288 (396 samples)
+2026-08-01 01:33:37,615 - INFO -     Subject 05: 0.4361 (587 samples)
+2026-08-01 01:33:37,616 - INFO -     Subject 06: 0.7786 (673 samples)
+2026-08-01 01:33:37,616 - INFO -     Subject 07: 0.6956 (565 samples)
+2026-08-01 01:33:37,617 - INFO -     Subject 08: 0.6700 (503 samples)
+2026-08-01 01:33:37,617 - INFO -     Subject 09: 0.4483 (696 samples)
+2026-08-01 01:33:37,618 - INFO -     Subject 10: 0.5287 (522 samples)
+2026-08-01 01:33:37,618 - INFO -     Subject 11: 0.5238 (735 samples)
+2026-08-01 01:33:37,619 - INFO -     Subject 12: 0.7766 (546 samples)
+2026-08-01 01:33:37,623 - INFO - 
+  --- Fatigue LightGBM (GKF-tuned) ---
+2026-08-01 01:33:37,699 - INFO -     Accuracy: 0.5752
+2026-08-01 01:33:37,700 - INFO -     F1 (macro): 0.5668
+2026-08-01 01:33:37,700 - INFO -     Kappa: 0.2155
+2026-08-01 01:33:37,700 - INFO -     CM: [[2540, 372], [2645, 1546]]
+2026-08-01 01:33:37,706 - INFO -                   precision    recall  f1-score   support
+
+       Alert       0.49      0.87      0.63      2912
+    Fatigued       0.81      0.37      0.51      4191
+
+    accuracy                           0.58      7103
+   macro avg       0.65      0.62      0.57      7103
+weighted avg       0.68      0.58      0.56      7103
+
+2026-08-01 01:33:37,706 - INFO -     Subject 01: 0.5079 (888 samples)
+2026-08-01 01:33:37,707 - INFO -     Subject 02: 0.6120 (384 samples)
+2026-08-01 01:33:37,707 - INFO -     Subject 03: 0.5789 (608 samples)
+2026-08-01 01:33:37,708 - INFO -     Subject 04: 0.6212 (396 samples)
+2026-08-01 01:33:37,708 - INFO -     Subject 05: 0.1278 (587 samples)
+2026-08-01 01:33:37,709 - INFO -     Subject 06: 0.8782 (673 samples)
+2026-08-01 01:33:37,710 - INFO -     Subject 07: 0.6920 (565 samples)
+2026-08-01 01:33:37,710 - INFO -     Subject 08: 0.7177 (503 samples)
+2026-08-01 01:33:37,711 - INFO -     Subject 09: 0.4296 (696 samples)
+2026-08-01 01:33:37,711 - INFO -     Subject 10: 0.5326 (522 samples)
+2026-08-01 01:33:37,712 - INFO -     Subject 11: 0.5660 (735 samples)
+2026-08-01 01:33:37,712 - INFO -     Subject 12: 0.7161 (546 samples)
+2026-08-01 01:33:37,716 - INFO - 
+
+Step 4: Within-dataset evaluation (train+test on FatigueSet)...
+2026-08-01 01:33:47,998 - INFO -   FatigueSet Within-Dataset GroupKFold:
+2026-08-01 01:33:47,998 - INFO -     Accuracy: 0.6832 (+/- 0.1591)
+2026-08-01 01:33:47,999 - INFO -     F1: 0.6827
+2026-08-01 01:33:48,000 - INFO -     CM: [[2278, 634], [1616, 2575]]
+2026-08-01 01:33:48,001 - INFO - 
+
+======================================================================
+2026-08-01 01:33:48,001 - INFO - EXPERIMENT F: SUMMARY
+2026-08-01 01:33:48,001 - INFO - ======================================================================
+2026-08-01 01:33:48,001 - INFO - 
+  FatigueSet: 7103 windows, 12 subjects
+2026-08-01 01:33:48,001 - INFO -   Channels: AF7 + AF8 (Muse S frontal)
+2026-08-01 01:33:48,002 - INFO - 
+  Cross-Dataset Evaluation (trained on SEED-VIG, tested on FatigueSet):
+2026-08-01 01:33:48,002 - INFO -   Model                                    Accuracy     F1
+2026-08-01 01:33:48,002 - INFO -   ------------------------------------------------------------
+2026-08-01 01:33:48,002 - INFO -   Fatigue XGBoost (10F-tuned)              0.6330       0.6299
+2026-08-01 01:33:48,002 - INFO -   Fatigue LightGBM (10F-tuned)             0.6126       0.6094
+2026-08-01 01:33:48,002 - INFO -   Fatigue XGBoost (GKF-tuned)              0.5950       0.5872
+2026-08-01 01:33:48,002 - INFO -   Fatigue LightGBM (GKF-tuned)             0.5752       0.5668
+2026-08-01 01:33:48,002 - INFO - 
+  Within-Dataset (FatigueSet only, GroupKFold):
+2026-08-01 01:33:48,003 - INFO -     Accuracy: 0.6832
+2026-08-01 01:33:48,003 - INFO - 
+  Total time: 170s (2.8 min)
+2026-08-01 01:33:48,005 - INFO -   Results saved to results/reports/exp_f_fatigueset.json

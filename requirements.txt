@@ -1,0 +1,13 @@
+numpy
+scipy
+pandas
+mne
+scikit-learn
+xgboost
+lightgbm
+tensorflow
+optuna
+matplotlib
+seaborn
+pyyaml
+h5py
